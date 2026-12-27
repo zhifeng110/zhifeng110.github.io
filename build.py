@@ -3,6 +3,7 @@ import json,re,shutil,sys
 from html import escape
 from pathlib import Path
 from markdown_it import MarkdownIt
+from wide import build_wide
 
 here=Path(__file__).resolve().parent
 out=here/'docs'
@@ -73,3 +74,5 @@ for src,name in [('guide/CS336-zh.pdf','course.pdf'),('lectures/02/bilingual.pdf
     shutil.copyfile(root/src,out/'assets'/name)
 (out/'.nojekyll').touch()
 print(f'{len(lectures)} entries, {len(pages)} bilingual pages')
+
+build_wide(out,pages,prep,sources)

@@ -84,6 +84,7 @@ function show(){
    <h2>${l.title}</h2><div class="links">
     ${l.video?ext(l.video,'课程录像','video'):''}
     ${l.slide?ext(l.slide,'原版课件','doc'):''}
+    ${current===2?`<a href="./cs336/02/#p${String(page||1).padStart(2,'0')}">宽屏 HTML</a>`:''}
     ${chapter?`<a href="./assets/${current===2?'pytorch.pdf':l.num+'/bilingual.pdf'}" target="_blank" rel="noopener">${icon('download')} 讲义 PDF</a><a href="./assets/${current===2?'':l.num+'/'}transcript.md" download="CS336-L${l.num}-Transcript.md">逐字稿 MD</a>`:''}
    </div>
    ${chapter?`<div class="tabs"><a class="${!page?'active':''}" href="${path(current)}">中文笔记</a><a class="${page?'active':''}" href="${url(l.num,1)}">中英逐字稿 · ${pages.length} 页</a></div>`:''}
