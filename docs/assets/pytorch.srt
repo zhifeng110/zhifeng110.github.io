@@ -1119,12 +1119,12 @@ So then the ratios of all that will still be in fp4.
 Yeah.
 
 281
-00:15:32,140 --> 00:15:36,220
-[INAUDIBLE] maximum value is to have more specificity.
-
-282
 00:15:30,780 --> 00:15:32,140
 So the question is to just--
+
+282
+00:15:32,140 --> 00:15:36,220
+[INAUDIBLE] maximum value is to have more specificity.
 
 283
 00:15:36,220 --> 00:15:38,260
@@ -1175,12 +1175,12 @@ this value be way over here and the neighboring value way
 down here.
 
 295
-00:16:15,480 --> 00:16:16,300
-[INAUDIBLE]?
-
-296
 00:16:08,100 --> 00:16:15,480
 One question about, what about 1 bits [INAUDIBLE] affect 1 bit
+
+296
+00:16:15,480 --> 00:16:16,300
+[INAUDIBLE]?
 
 297
 00:16:16,300 --> 00:16:19,500
@@ -2859,12 +2859,12 @@ Yeah.
 Was there a question over there?
 
 716
-00:38:44,550 --> 00:38:47,980
-[INAUDIBLE]
-
-717
 00:38:43,830 --> 00:38:44,550
 Oh.
+
+717
+00:38:44,550 --> 00:38:47,980
+[INAUDIBLE]
 
 718
 00:38:49,370 --> 00:38:49,870
@@ -2887,12 +2887,12 @@ divided by 2 of the 989 number.
 And then on top of that, you only get 0.5 of that in general
 
 723
-00:39:10,370 --> 00:39:15,550
-[INAUDIBLE] you're getting 50% MFU?
-
-724
 00:39:06,770 --> 00:39:10,370
 depending on your computation.
+
+724
+00:39:10,370 --> 00:39:15,550
+[INAUDIBLE] you're getting 50% MFU?
 
 725
 00:39:15,550 --> 00:39:18,455
@@ -3567,12 +3567,12 @@ this is really bad.
 Yeah.
 
 893
-00:48:07,400 --> 00:48:08,300
-[INAUDIBLE]?
-
-894
 00:48:03,820 --> 00:48:07,400
 What's some typical arithmetic intensity for some transformer
+
+894
+00:48:07,400 --> 00:48:08,300
+[INAUDIBLE]?
 
 895
 00:48:08,300 --> 00:48:09,620
@@ -4071,12 +4071,12 @@ OK.
 Final thing on arithmetic intensity roofline plots.
 
 1019
-00:54:54,880 --> 00:55:00,000
-[INAUDIBLE] generally speaking, these models
-
-1020
 00:54:53,000 --> 00:54:54,880
 So there's a nice way to-- yeah.
+
+1020
+00:54:54,880 --> 00:55:00,000
+[INAUDIBLE] generally speaking, these models
 
 1021
 00:55:00,000 --> 00:55:04,440
@@ -5697,3 +5697,4 @@ So that's it for today's lecture.
 1425
 01:17:16,530 --> 01:17:20,780
 So next week, Tatsu will talk about architectures.
+

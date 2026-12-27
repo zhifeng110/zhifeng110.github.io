@@ -79,11 +79,26 @@ function show(){
    <h2>${l.title}</h2><div class="links">
     ${l.video?ext(l.video,'课程录像','video'):''}
     ${l.slide?ext(l.slide,'原版课件','doc'):''}
-    ${current===2?'<a href="./assets/pytorch.pdf" target="_blank" rel="noopener">'+icon('download')+' 讲义 PDF</a>':''}
+    ${current===2?'<a href="./assets/pytorch.pdf" target="_blank" rel="noopener">'+icon('download')+' 讲义 PDF</a><a href="./assets/transcript.md" download="CS336-L02-Transcript.md">逐字稿 MD</a>':''}
    </div>
-   ${current===2?`<div class="tabs"><a class="${!page?'active':''}" href="#/cs336/02">中文笔记</a><a class="${page?'active':''}" href="#/cs336/02/1">双语详解 · 44 页</a></div>`:''}
+   ${current===2?`<div class="tabs"><a class="${!page?'active':''}" href="#/cs336/02">中文笔记</a><a class="${page?'active':''}" href="#/cs336/02/1">中英逐字稿 · 44 页</a></div>`:''}
    <div class="prose">${page?bilingual():summary(l)+edges()}</div>`;
-  if(page)mountLessonCode(content.querySelector('.bilingual'),notes.lectureSource);
+  if(page){
+    const host=content.querySelector('.bilingual');
+    mountLessonCode(host,notes.lectureSource);
+    const code=host.querySelector('.lesson-code');
+    const transcript=code.nextElementSibling;
+    transcript.classList.add('transcript-start');
+    const skip=document.createElement('button');
+    skip.className='skip-code';
+    skip.textContent='跳到本页逐字稿 ↓';
+    skip.onclick=()=>{
+      transcript.tabIndex=-1;
+      transcript.focus({preventScroll:true});
+      transcript.scrollIntoView({block:'start'});
+    };
+    code.before(skip);
+  }
   if(page)by('pageSelect').onchange=e=>location.hash=url('02',e.target.value);
   by('share').onclick=async()=>{const link=location.origin+location.pathname+url(l.num,page);try{await navigator.clipboard.writeText(link);toast('已复制本页链接')}catch{prompt('复制本页链接',link)}};
   if(m){reader.scrollIntoView({block:'start'});content.focus({preventScroll:true})}else window.scrollTo(0,0);

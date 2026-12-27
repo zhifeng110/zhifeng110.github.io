@@ -32,3 +32,10 @@
 }
 @media print{.lesson-code .lesson-step[hidden]{display:block}.lesson-bar button,.lesson-controls,.lesson-bar span{display:none}.lesson-step{break-inside:avoid}.lesson-code{overflow:visible}.lesson-step pre{white-space:pre-wrap}}
 .lesson-step .kw{color:#ffad94}.lesson-step .str{color:#b4e6cb}.lesson-step .num{color:#ffd394}.lesson-step .comment{color:#9db8c9}
+
+.skip-code{border:0;background:none;color:var(--link);font:inherit;font-size:14px;padding:6px 0}
+.skip-code:hover{text-decoration:underline}
+.skip-code+.lesson-code{margin-top:8px}
+.transcript-start{scroll-margin-top:calc(var(--top,0px) + 16px)}
+.bilingual p:has(+blockquote){margin:22px 0 6px;font-size:15px;font-variant-numeric:tabular-nums}
+.bilingual blockquote{margin-top:0;margin-bottom:12px}

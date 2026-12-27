@@ -51,7 +51,7 @@ prep=render(bi.split('**跟练准备**')[1].split('---')[0])
 sources=render(bi.split('## 资料与延伸阅读')[-1])
 (out/'notes.js').write_text('const notes = '+json.dumps(dict(lectures=lectures,pages=pages,prep=prep,sources=sources,lectureSource=(root/'lectures/02/lecture_02.py.txt').read_text()),ensure_ascii=False,indent=1)+';\n')
 shutil.copytree(root/'lectures/02/images',out/'assets/images',dirs_exist_ok=True)
-for src,name in [('guide/CS336-zh.pdf','course.pdf'),('lectures/02/bilingual.pdf','pytorch.pdf'),('lectures/02/english.srt','pytorch.srt'),('lectures/02/study.html','pytorch-study.html')]:
+for src,name in [('guide/CS336-zh.pdf','course.pdf'),('lectures/02/bilingual.pdf','pytorch.pdf'),('lectures/02/english.srt','pytorch.srt'),('lectures/02/study.html','pytorch-study.html'),('lectures/02/transcript.md','transcript.md')]:
     shutil.copyfile(root/src,out/'assets'/name)
 (out/'.nojekyll').touch()
 print(f'{len(lectures)} entries, {len(pages)} bilingual pages')

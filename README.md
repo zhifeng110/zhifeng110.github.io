@@ -4,7 +4,7 @@
 
 ## Stanford CS336 · 从零开始训练语言模型
 
-[从第 1 讲开始](https://zhifeng110.github.io/#/cs336/01)　·　[第 2 讲 PyTorch 双语详解](https://zhifeng110.github.io/#/cs336/02/1)　·　[中文讲义合订本](docs/assets/course.pdf)
+[从第 1 讲开始](https://zhifeng110.github.io/#/cs336/01)　·　[第 2 讲 PyTorch 课堂代码与中英逐字稿](https://zhifeng110.github.io/#/cs336/02/1)　·　[中文讲义合订本](docs/assets/course.pdf)
 
 电脑端从左侧目录选择课程，手机端点右上角的“选课”。每讲都可以直接分享链接，浏览器会记住上次打开的课次。
 
