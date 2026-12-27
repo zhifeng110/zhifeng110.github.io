@@ -1,6 +1,6 @@
 'use strict';
 const by=id=>document.getElementById(id),icon=(id)=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-const {lectures,pages}=notes,root=document.documentElement,content=by('content');
+const {lectures}=notes,root=document.documentElement,content=by('content');
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},read=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const groups={1:'基础与架构',5:'算力与并行',9:'规模与推理',13:'数据与后训练',18:'嘉宾课程'};
 const url=(num,p)=>'#/cs336/'+num+(p?'/'+p:'');
@@ -8,6 +8,8 @@ const ext=(link,name,i)=>`<a href="${link}" target="_blank" rel="noopener">${ico
 const path=n=>url(lectures[n-1].num);
 const reader=by('reader'),drawer=by('catalog'),small=matchMedia('(max-width: 820px)');
 let current=1,page=0,toastTimer;
+const chapters={'02':notes,...notes.lessons};
+let chapter,pages;
 function toast(text){
   by('toast').textContent=text;by('toast').hidden=false;clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>by('toast').hidden=true,2200);
@@ -32,18 +34,19 @@ function catalog(){
   for(const [i,l] of lectures.entries()){
     if(q&&![l.title,l.label,l.num,l.teacher,'第'+(i+1)+'讲'].join(' ').toLowerCase().includes(q))continue;
     if(!q&&groups[i+1])s+='<h3>'+groups[i+1]+'</h3>';
-    s+=`<a href="${path(i+1)}" ${i+1===current?'aria-current="page"':''}><span>${l.num}</span>${l.label}${i===1?'<em>双语</em>':''}</a>`;
+    s+=`<a href="${path(i+1)}" ${i+1===current?'aria-current="page"':''}><span>${l.num}</span>${l.label}${chapters[l.num]?'<em>双语</em>':''}</a>`;
   }
   by('list').innerHTML=s||'<p class="muted">没有匹配的课次，换个关键词试试。</p>';
   reveal();
 }
 function bilingual(){
-  const [title,body]=pages[page-1];
-  return `<div class="jump"><label for="pageSelect">学习页</label><select id="pageSelect">${pages.map(([name],i)=>`<option value="${i+1}" ${page===i+1?'selected':''}>${String(i+1).padStart(2,'0')} / 44　${name}</option>`).join('')}</select></div>
-    <details><summary>跟练准备与符号说明</summary>${notes.prep}</details>
+  const [title,body]=pages[page-1], num=lectures[current-1].num;
+  const next=lectures[current].num, count=pages.length;
+  return `<div class="jump"><label for="pageSelect">学习页</label><select id="pageSelect">${pages.map(([name],i)=>`<option value="${i+1}" ${page===i+1?'selected':''}>${String(i+1).padStart(2,'0')} / ${count}　${name}</option>`).join('')}</select></div>
+    <details><summary>跟练准备与符号说明</summary>${chapter.prep}</details>
     <div class="bilingual"><h3>${title}</h3>${body}</div>
-    <div class="edges">${page>1?`<a href="${url('02',page-1)}">← 上一页</a>`:'<a href="#/cs336/02">中文笔记</a>'}${page<44?`<a href="${url('02',page+1)}">下一页 →</a>`:'<a href="#/cs336/03">第 03 讲 →</a>'}</div>
-    <details><summary>资料来源与延伸阅读</summary>${notes.sources}</details>`;
+    <div class="edges">${page>1?`<a href="${url(num,page-1)}">← 上一页</a>`:`<a href="${path(current)}">中文笔记</a>`}${page<count?`<a href="${url(num,page+1)}">下一页 →</a>`:`<a href="${url(next,chapters[next]?1:0)}">第 ${next} 讲 →</a>`}</div>
+    <details><summary>资料来源与延伸阅读</summary>${chapter.sources}</details>`;
 }
 function tokens(){
   return `<figure><div><span>输入</span><b>我</b><b>在</b><b>学</b></div><div class="down"><span></span><i>↓</i><i>↓</i><i>↓</i></div><div><span>目标</span><b>在</b><b>学</b><b>习</b></div><figcaption>把「我在学习」按字切分，每个位置预测下一个字。</figcaption></figure>`;
@@ -68,7 +71,9 @@ function resume(hash){
 }
 function show(){
   const m=/^#\/cs336\/(0[1-9]|1[0-9])(?:\/(\d{1,2}))?$/.exec(location.hash);
-  current=m?Number(m[1]):1;page=current===2&&m[2]>0&&m[2]<=44?Number(m[2]):0;
+  current=m?Number(m[1]):1;chapter=chapters[lectures[current-1].num];
+  pages=chapter?.pages||[];
+  page=m&&m[2]>0&&m[2]<=pages.length?Number(m[2]):0;
   const l=lectures[current-1];
   menu(false);
   if(m){store('zf-last',location.hash);resume(location.hash)}
@@ -79,11 +84,11 @@ function show(){
    <h2>${l.title}</h2><div class="links">
     ${l.video?ext(l.video,'课程录像','video'):''}
     ${l.slide?ext(l.slide,'原版课件','doc'):''}
-    ${current===2?'<a href="./assets/pytorch.pdf" target="_blank" rel="noopener">'+icon('download')+' 讲义 PDF</a><a href="./assets/transcript.md" download="CS336-L02-Transcript.md">逐字稿 MD</a>':''}
+    ${chapter?`<a href="./assets/${current===2?'pytorch.pdf':l.num+'/bilingual.pdf'}" target="_blank" rel="noopener">${icon('download')} 讲义 PDF</a><a href="./assets/${current===2?'':l.num+'/'}transcript.md" download="CS336-L${l.num}-Transcript.md">逐字稿 MD</a>`:''}
    </div>
-   ${current===2?`<div class="tabs"><a class="${!page?'active':''}" href="#/cs336/02">中文笔记</a><a class="${page?'active':''}" href="#/cs336/02/1">中英逐字稿 · 44 页</a></div>`:''}
+   ${chapter?`<div class="tabs"><a class="${!page?'active':''}" href="${path(current)}">中文笔记</a><a class="${page?'active':''}" href="${url(l.num,1)}">中英逐字稿 · ${pages.length} 页</a></div>`:''}
    <div class="prose">${page?bilingual():summary(l)+edges()}</div>`;
-  if(page){
+  if(page&&current===2){
     const host=content.querySelector('.bilingual');
     mountLessonCode(host,notes.lectureSource);
     const code=host.querySelector('.lesson-code');
@@ -99,7 +104,27 @@ function show(){
     };
     code.before(skip);
   }
-  if(page)by('pageSelect').onchange=e=>location.hash=url('02',e.target.value);
+  if(page&&current!==2){
+    const host=content.querySelector('.bilingual');
+    const tools=document.createElement('div');
+    tools.className='jump-tools';
+    for(const [label,match] of [['中英逐字稿 ↓','课堂逐字稿'],['中文补充 ↓','中文补充'],['Python 跟练 ↓','Python 跟练']]){
+      const target=[...host.querySelectorAll('p>strong')].find(el=>el.textContent.startsWith(match));
+      if(!target)continue;
+      const button=document.createElement('button');
+      button.textContent=label;
+      button.onclick=()=>{target.parentElement.tabIndex=-1;target.parentElement.focus({preventScroll:true});target.parentElement.scrollIntoView({block:'start'})};
+      tools.append(button);
+    }
+    host.querySelector('h3').after(tools);
+    const img=host.querySelector('img');
+    if(img){
+      const zoom=document.createElement('a');
+      zoom.href=img.src;zoom.target='_blank';zoom.rel='noopener';zoom.title='打开大图';
+      img.before(zoom);zoom.append(img);
+    }
+  }
+  if(page)by('pageSelect').onchange=e=>location.hash=url(l.num,e.target.value);
   by('share').onclick=async()=>{const link=location.origin+location.pathname+url(l.num,page);try{await navigator.clipboard.writeText(link);toast('已复制本页链接')}catch{prompt('复制本页链接',link)}};
   if(m){reader.scrollIntoView({block:'start'});content.focus({preventScroll:true})}else window.scrollTo(0,0);
 }

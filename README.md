@@ -6,6 +6,10 @@
 
 [从第 1 讲开始](https://zhifeng110.github.io/#/cs336/01)　·　[第 2 讲 PyTorch 课堂代码与中英逐字稿](https://zhifeng110.github.io/#/cs336/02/1)　·　[中文讲义合订本](docs/assets/course.pdf)
 
+**第 3 讲**　[Transformer 架构 · 25 页](https://zhifeng110.github.io/#/cs336/03/1) · [双语详解](https://github.com/zhifeng110/stanford-cs336-2026-notes/blob/main/lectures/03/bilingual.md) · [逐字稿](https://github.com/zhifeng110/stanford-cs336-2026-notes/blob/main/lectures/03/transcript.md) · [PDF](https://github.com/zhifeng110/stanford-cs336-2026-notes/blob/main/lectures/03/bilingual.pdf)
+
+**第 4 讲**　[长上下文与 MoE · 29 页](https://zhifeng110.github.io/#/cs336/04/1) · [双语详解](https://github.com/zhifeng110/stanford-cs336-2026-notes/blob/main/lectures/04/bilingual.md) · [逐字稿](https://github.com/zhifeng110/stanford-cs336-2026-notes/blob/main/lectures/04/transcript.md) · [PDF](https://github.com/zhifeng110/stanford-cs336-2026-notes/blob/main/lectures/04/bilingual.pdf)
+
 电脑端从左侧目录选择课程，手机端点右上角的“选课”。每讲都可以直接分享链接，浏览器会记住上次打开的课次。
 
 ## 更新站点

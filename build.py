@@ -26,7 +26,7 @@ for n,row in enumerate(rows,1):
         parts=data.split('\n\n')
         item['title']=parts[0].split('　',1)[1]
         item['teacher']='Percy Liang' if n in [1,2,6,7,10,12,13,14,17] else 'Tatsunori Hashimoto'
-        start=4 if n==2 else 2
+        start=4 if n in (2,3,4) else 2
         body,answer=data.split('<details>',1)
         ps=body.strip().split('\n\n')[start:]
         example=next(j for j,v in enumerate(ps) if v.startswith(('**算例','**练习')))
@@ -49,7 +49,25 @@ for entry in re.split(r'(?m)^## (?=\d\d　)',bi)[1:]:
 assert len(pages)==44
 prep=render(bi.split('**跟练准备**')[1].split('---')[0])
 sources=render(bi.split('## 资料与延伸阅读')[-1])
-(out/'notes.js').write_text('const notes = '+json.dumps(dict(lectures=lectures,pages=pages,prep=prep,sources=sources,lectureSource=(root/'lectures/02/lecture_02.py.txt').read_text()),ensure_ascii=False,indent=1)+';\n')
+# Slides and time-aligned bilingual notes use their own images and assets.
+lessons={}
+for num in ('03','04'):
+    folder=root/'lectures'/num
+    dest=out/'assets'/num
+    src=(folder/'bilingual.md').read_text()
+    topics=[]
+    for chunk in re.split(r'(?m)^## (?=\d\d　)',src)[1:]:
+        title,details=chunk.strip().split('\n',1)
+        content=re.split(r'(?m)^---\s*$|^## 资料与延伸阅读',details)[0]
+        topics.append([title[3:],render(content.replace('](images/',f'](assets/{num}/images/'))])
+    assert topics and all('<blockquote>' in html and '中文补充' in html for _,html in topics)
+    intro=src.split('**阅读说明**')[1].split('| 学习页')[0]
+    lessons[num]={'pages':topics,'prep':render(intro),'sources':render(src.split('## 资料与延伸阅读')[-1])}
+    shutil.copytree(folder/'images',dest/'images',dirs_exist_ok=True)
+    for file in ('english.srt','bilingual.pdf','transcript.md','study.html'):
+        shutil.copyfile(folder/file,dest/file)
+    print(num, len(topics), 'bilingual pages')
+(out/'notes.js').write_text('const notes = '+json.dumps(dict(lessons=lessons,lectures=lectures,pages=pages,prep=prep,sources=sources,lectureSource=(root/'lectures/02/lecture_02.py.txt').read_text()),ensure_ascii=False,indent=1)+';\n')
 shutil.copytree(root/'lectures/02/images',out/'assets/images',dirs_exist_ok=True)
 for src,name in [('guide/CS336-zh.pdf','course.pdf'),('lectures/02/bilingual.pdf','pytorch.pdf'),('lectures/02/english.srt','pytorch.srt'),('lectures/02/study.html','pytorch-study.html'),('lectures/02/transcript.md','transcript.md')]:
     shutil.copyfile(root/src,out/'assets'/name)
