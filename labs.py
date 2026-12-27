@@ -65,11 +65,7 @@ def prepare(pages, dest, lines):
         label_html=f'<b>Python · {label}</b>'
         if lesson and 'torch' not in lesson:
             label_html=f'<select aria-label="选择运行内容"><option>{label}</option><option data-code="{escape(lesson)}">课堂计算版</option></select>'
-        labs[i]=(primary,link,f"""<div class="lab" id="lab{num}" hidden>
-<div class="controls">{label_html}<button class="reset">重置</button><button class="run">▶ 运行</button></div>
-<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 {num} 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">{escape(demo)}</textarea></div>
-<output role="status" hidden></output>
-<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。{"张量示例请打开 Colab。" if "torch" in source+lesson else ""}</div></div>""")
+        labs[i]=(primary,link,editor(num,label_html,demo,"torch" in source+lesson))
     notebook=dict(cells=cells,metadata={'kernelspec':{'name':'python3','language':'python','display_name':'Python 3'}},nbformat=4,nbformat_minor=5)
     (dest/'lab.ipynb').write_text(json.dumps(notebook,ensure_ascii=False,indent=1)+'\n')
     return labs
@@ -80,3 +76,11 @@ def scripts():
     parts=[f'/* PrismJS 1.30.0\n{license_text} */', 'window.Prism={manual:true};']
     parts.extend((vendor/f'prism-{part}.min.js').read_text() for part in ['core','python'])
     return '\n'.join([*parts, (HERE/'runner.js').read_text()])
+
+
+def editor(num,label_html,demo,torch=False):
+    return f"""<div class="lab" id="lab{num}" hidden>
+<div class="controls">{label_html}<button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 {num} 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">{escape(demo)}</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。{"张量示例请打开 Colab。" if torch else ""}</div></div>"""

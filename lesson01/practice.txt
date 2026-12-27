@@ -1,0 +1,201 @@
+# %% 01
+tokens = ["我", "在", "学", "习"]
+for i, target in enumerate(tokens[1:], 1):
+    print("已读", "".join(tokens[:i]), "→ 预测", target)
+# %% 02
+for turns in (10, 20, 40):
+    n = 500 * turns
+    print(turns, "轮", n, "个位置", n*n, "个得分元素/头")
+# %% 03
+s = "语言模型"
+for pieces in [list(s), ["语言", "模型"]]:
+    assert "".join(pieces) == s
+    print(pieces, len(pieces), "tokens")
+# %% 04
+for share in (0.44, 0.80):
+    time = 1 - share + share/2
+    print(f"占比 {share:.0%}，总加速 {1/time:.2f} 倍")
+# %% 05
+from statistics import mean, stdev
+for loss in [[2.41, 2.40, 2.42], [2.30, 2.50, 2.40]]:
+    print("均值", round(mean(loss), 3), "标准差", round(stdev(loss), 3))
+# %% 06
+old, new = 100, 80
+print(f"节约 {1-new/old:.0%} 的时间")
+print(f"吞吐提高 {old/new-1:.0%}")
+# %% 07
+from collections import Counter
+words = "我 想 我 想 我 去 我 想".split()
+counts = Counter(b for a, b in zip(words, words[1:]) if a == "我")
+for word, n in counts.items():
+    print(word, n / sum(counts.values()))
+# %% 08
+budget = 6e21
+for params in (1e9, 2e9, 4e9):
+    tokens = budget / (6 * params)
+    print(params/1e9, "B →", tokens/1e9, "十亿个 token")
+# %% 09
+mix = {"网页": 60, "代码": 25, "书籍": 15}
+total = 10_000_000
+assert sum(mix.values()) == 100
+for source, pct in mix.items():
+    print(source, total * pct // 100)
+# %% 10
+ids = []
+for c in "cat":
+    ids.append(ord(c))
+    print(c, ids, "长度", len(ids))
+# %% 11
+for s in ["", " hello", "第一行\n第二行", "猫🐈"]:
+    ids = list(s.encode("utf-8"))
+    assert bytes(ids).decode("utf-8") == s
+    print("通过", repr(s))
+# %% 12
+tokens, tokens_per_second = 100_000_000, 50_000
+seconds = tokens / tokens_per_second
+print("纯训练", round(seconds / 60, 2), "分钟")
+print("预留 15% 时间", round(seconds * 1.15 / 60, 2), "分钟")
+# %% 13
+s = "the cat in the hat"
+parts, i = [], 0
+while i < len(s):
+    piece = "the" if s.startswith("the", i) else s[i]
+    parts.append(piece)
+    i += len(piece)
+print(parts, len(s.encode()), "字节 →", len(parts), "段")
+# %% 14
+d, heads = 4096, 32
+assert d % heads == 0, "隐藏维度无法均分"
+print("每头维度", d // heads)
+# %% 15
+from math import log, exp
+probs = [0.8, 0.5, 0.25]
+loss = -sum(log(p) for p in probs) / len(probs)
+print("平均损失", round(loss, 3), "PPL", round(exp(loss), 3))
+# %% 16
+peak, bandwidth = 2.25e15, 8e12
+print("分界", peak / bandwidth, "FLOPs/字节")
+for ops in (1e11, 1e12):
+    compute, memory = ops/peak, 1e9/bandwidth
+    print("下限", round(max(compute, memory)*1e6, 2), "微秒",
+          "访存受限" if memory > compute else "算力受限")
+# %% 17
+n, size = 1024**2, 2
+for name, copies in [("分开", 4), ("融合", 2)]:
+    print(name, n * size * copies / 2**20, "MiB")
+# %% 18
+means, sizes = [1., 3.], [2, 6]
+print("直接平均", sum(means)/2)
+print("按样本加权", sum(g*n for g,n in zip(means, sizes)) / sum(sizes))
+# %% 19
+layers, heads, dim, size = 32, 8, 128, 2
+for length in [4096, 8192]:
+    cache = 2 * layers * length * heads * dim * size
+    print(length, "tokens →", cache / 2**20, "MiB/条")
+# %% 20
+from math import sqrt
+for C in [1.2e20, 4.8e20]:
+    N = sqrt(C / 120)
+    print("参数", N, "训练 token", C / (6*N))
+# %% 21
+from math import log
+a, b, actual = 4.0, 3.6, 3.35
+# 假设相邻预算均翻倍，损失满足 L(C) = k * C**alpha
+alpha = log(b/a, 2)
+pred = b * 2**alpha
+print("预测", round(pred, 3), "实测", actual, "误差", round(abs(actual-pred), 3))
+# %% 22
+N = 70e9
+D = 20 * N
+print(D / 1e12, "万亿个 token")
+print("训练约需", 6 * N * D, "FLOPs")
+# %% 23
+budget, final = 100, 65
+trials = [2, 3, 5, 10]
+left = budget - sum(trials) - final
+print("预留训练后可用", left, "卡时")
+# %% 24
+for scores in [{"编程": 80, "对话": 60}, {"编程": 65, "对话": 75}]:
+    print(scores, "均值", sum(scores.values())/len(scores))
+# %% 25
+docs = ["Welcome home", "Welcome  home ", "A second page"]
+unique = list(dict.fromkeys(" ".join(s.split()) for s in docs))
+print("原有", len(docs), "去重后", len(unique), unique)
+# %% 26
+rewards = [0., 1., 1., 0.5]
+avg = sum(rewards) / len(rewards)
+print("组内均值", avg, "差值", [r - avg for r in rewards])
+# %% 27
+old, new = 1000, 750
+print(f"序列长度减少 {1-new/old:.1%}")
+print(f"得分矩阵元素减少 {1-(new/old)**2:.1%}")
+# %% 28
+s = "hello world"
+for pieces in [["hello", " ", "world"], ["hello", " world"]]:
+    assert "".join(pieces) == s
+    print(pieces, round(len(s.encode()) / len(pieces), 2), "字节/token")
+# %% 29
+s = "中A"
+print("码点", [f"U+{ord(c):04X}" for c in s])
+print("字节", s.encode("utf-8").hex(" "))
+assert bytes(s.encode()).decode() == s
+# %% 30
+vocab = {"cat": 0}
+for word in ["cat", "cats", "catlike", "猫"]:
+    ids = list(word.encode())
+    print(vocab.get(word, "UNK"), ids, bytes(ids).decode())
+# %% 31
+from collections import Counter
+ids = list("the cat in the hat".encode())
+pairs = Counter(zip(ids, ids[1:]))
+print("前四名", pairs.most_common(4))
+print("计数和", sum(pairs.values()), "相邻位置数", len(ids)-1)
+# %% 32
+from collections import Counter
+s = "the cat in the hat"
+ids = list(s.encode())
+vocab = {i: bytes([i]) for i in range(256)}
+for new in range(256, 259):
+    if len(ids) < 2:
+        break
+    counts = Counter(zip(ids, ids[1:]))
+    a, b = max(counts, key=counts.get)
+    vocab[new] = vocab[a] + vocab[b]
+    out, i = [], 0
+    while i < len(ids):
+        match = ids[i:i+2] == [a, b]
+        out.append(new if match else ids[i])
+        i += 2 if match else 1
+    print(new, vocab[new], "计数", counts[a,b], "替换", len(ids)-len(out))
+    ids = out
+if ids:
+    print("剩余", len(ids), "个 token，压缩比", len(s.encode()) / len(ids))
+# %% 33
+s = "the quick brown fox"
+ids = list(s.encode())
+vocab = {i: bytes([i]) for i in range(256)}
+for new, (a, b) in enumerate([(116,104), (256,101), (257,32)], 256):
+    vocab[new] = vocab[a] + vocab[b]
+    out, i = [], 0
+    while i < len(ids):
+        hit = ids[i:i+2] == [a, b]
+        out.append(new if hit else ids[i])
+        i += 2 if hit else 1
+    ids = out
+decoded = b"".join(vocab[i] for i in ids).decode()
+assert decoded == s
+print(ids, decoded)
+# %% 34
+import re
+special = "<|endoftext|>"
+s = "第一段" + special + "second part"
+pieces = re.findall(re.escape(special) + r"|\w+|\s+|.", s)
+assert "".join(pieces) == s
+print(pieces)
+# %% 35
+for s in ["你好", "hello", "  test\n", "🌏"]:
+    data = s.encode("utf-8")
+    assert data.decode("utf-8") == s
+    print(repr(s), len(s), "码点", len(data), "字节")
+for T in (2048, 4096):
+    print("训练一条序列约", 6 * 7e9 * T, "FLOPs")

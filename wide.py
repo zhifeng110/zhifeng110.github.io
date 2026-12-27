@@ -1,4 +1,4 @@
-"""Single-file responsive reader for lecture 02. Uses the same rendered source as the course."""
+"""Generate the responsive readers from a shared standalone template."""
 import labs
 import base64
 import mimetypes
@@ -55,9 +55,16 @@ def build_wide(out, pages, prep, sources, lines):
 {body}
 
 </article>""")
+    write_reader(dest, '02', 'PyTorch 与模型训练的资源估算', 'assets/pytorch.pdf',
+                 articles, toc, prep, sources, (183, 9, 90))
+
+
+def write_reader(dest, lecture, title, pdf, articles, toc, prep, sources, counts):
     template=Path(__file__).with_name('wide.html').read_text()
-    html=template.replace('@@TOC@@',''.join(toc)+'</div>').replace('@@ARTICLES@@',''.join(articles))
-    html=html.replace('@@PREP@@',prep).replace('@@SOURCES@@',sources)
-    assert html.count('class="pair"')==183 and html.count('<figure>')==9 and html.count('class="step"')==90
-    html=html.replace('@@SCRIPTS@@',labs.scripts())
+    params={'NUM':str(int(lecture)), 'ID':lecture, 'TITLE':title, 'COUNT':str(len(articles)),
+            'PDF':'https://zhifeng110.github.io/'+pdf, 'TOC':''.join(toc)+'</div>',
+            'ARTICLES':''.join(articles), 'PREP':prep, 'SOURCES':sources, 'SCRIPTS':labs.scripts()}
+    html=re.sub(r'@@([A-Z]+)@@',lambda m:params[m[1]],template)
+    for key,n in zip(('class="pair"','<figure>','class="step"'),counts):
+        if n is not None:assert html.count(key)==n,(lecture,key,html.count(key),n)
     (dest/'index.html').write_text(html)

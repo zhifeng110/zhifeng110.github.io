@@ -1,0 +1,70 @@
+# %% 01
+# 固定训练预算，示例值来自两次假想的架构实验
+runs = {"A": (2.42, 5200), "B": (2.39, 4800)}
+for name, (loss, speed) in runs.items():
+    print(name, "验证损失", loss, "每秒 token", speed)
+# %% 03
+from statistics import mean
+baseline = [2.48, 2.50, 2.49]
+variant = [2.45, 2.49, 2.50]
+diff = [b-v for b,v in zip(baseline, variant)]
+print("逐次损失下降", [round(x,3) for x in diff])
+print("平均下降", round(mean(diff),4))
+# %% 05
+from math import sqrt
+x, branch = [1., 2.], [100., -100.]
+rms = sqrt(sum(v*v for v in branch)/len(branch) + 1e-6)
+print("直接相加", [a+b for a,b in zip(x,branch)])
+print("分支末尾归一化后相加", [a+b/rms for a,b in zip(x,branch)])
+# %% 07
+d = 4096
+weights, bias = d*d, d
+print("方阵权重", weights, "偏置", bias)
+print(f"去掉偏置减少 {bias/(weights+bias):.4%} 的参数")
+# %% 08
+# 比较 y = 3*(2*x) 和 y = 3*ReLU(2*x)
+for x in [-2, -1, 0, 1, 2]:
+    print(x, "线性", 3*2*x, "加激活", 3*max(0, 2*x))
+# %% 10
+# 示意，两分支同时执行且不争抢资源
+attention, ffn = 3., 5.
+print("串行", attention+ffn, "ms")
+print("理想并行", max(attention,ffn), "ms")
+# %% 11
+from math import exp
+def attend(keys, values):
+    weights = [exp(k) for k in keys]
+    return sum(w*v for w,v in zip(weights, values)) / sum(weights)
+# 固定查询、无掩码。将键和值一起换序。
+print(attend([1, 2], [3, 7]))
+print(attend([2, 1], [7, 3]))
+# %% 13
+from math import sin, cos
+def rotate(v, angle):
+    x, y = v
+    return (x*cos(angle) - y*sin(angle), x*sin(angle) + y*cos(angle))
+q, k, v = (1., 0.), (0., 1.), (2., 3.)
+print("Q", rotate(q, 0.2), "K", rotate(k, 0.8))
+print("V 保留原值", v)
+# %% 16
+# 每层只估算标准多头注意力和 4d 前馈层的权重
+for layers, d in [(32, 4096), (128, 2048)]:
+    print(layers, "层，宽度", d, "主干参数约", 12*layers*d*d)
+# %% 18
+# 演示训练时的 inverted dropout，推理时保留原输入
+from random import Random
+rng = Random(336)
+p = 0.25
+x = [1.0]*8
+print("训练", [0 if rng.random() < p else round(v/(1-p),3) for v in x])
+print("推理", x)
+# %% 21
+from math import sqrt
+def rmsnorm(v):
+    rms = sqrt(sum(x*x for x in v)/len(v) + 1e-6)
+    return [x/rms for x in v]
+def score(q, k):
+    return sum(a*b for a,b in zip(q,k)) / sqrt(len(q))
+q, k = [300., 400.], [2., 1.]
+print("缩放点积", score(q,k))
+print("QK 归一化后", score(rmsnorm(q),rmsnorm(k)))

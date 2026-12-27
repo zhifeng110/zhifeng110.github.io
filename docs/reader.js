@@ -34,7 +34,7 @@ function catalog(){
   for(const [i,l] of lectures.entries()){
     if(q&&![l.title,l.label,l.num,l.teacher,'第'+(i+1)+'讲'].join(' ').toLowerCase().includes(q))continue;
     if(!q&&groups[i+1])s+='<h3>'+groups[i+1]+'</h3>';
-    s+=`<a href="${path(i+1)}" ${i+1===current?'aria-current="page"':''}><span>${l.num}</span>${l.label}${chapters[l.num]?'<em>双语</em>':''}</a>`;
+    s+=`<a href="${path(i+1)}" ${i+1===current?'aria-current="page"':''}><span>${l.num}</span>${l.label}${i<3?'<em>互动</em>':chapters[l.num]?'<em>双语</em>':''}</a>`;
   }
   by('list').innerHTML=s||'<p class="muted">没有匹配的课次，换个关键词试试。</p>';
   reveal();
@@ -81,10 +81,12 @@ function show(){
   by('query').value='';catalog();
   content.innerHTML=`<div class="topline"><div class="kicker">LECTURE ${l.num} <i></i> <span>${l.teacher||'Guest Lecture'}</span></div>
    <button id="share" aria-label="复制笔记链接" title="复制笔记链接">${icon('link')}</button></div>
-   <h2>${l.title}</h2><div class="links">
+   <h2>${l.title}</h2>
+   ${current<=3?`<a class="wide-entry" href="./cs336/${l.num}/#p${String(page||1).padStart(2,'0')}">${icon('book')}<span>宽屏 HTML</span> · 连续阅读与代码运行 ${icon('arrow')}</a>`:''}
+   <div class="links">
+    ${current===1?'<a href="./cs336/01/bilingual.pdf" target="_blank" rel="noopener">讲义 PDF</a>':''}
     ${l.video?ext(l.video,'课程录像','video'):''}
     ${l.slide?ext(l.slide,'原版课件','doc'):''}
-    ${current===2?`<a href="./cs336/02/#p${String(page||1).padStart(2,'0')}">宽屏 HTML</a>`:''}
     ${chapter?`<a href="./assets/${current===2?'pytorch.pdf':l.num+'/bilingual.pdf'}" target="_blank" rel="noopener">${icon('download')} 讲义 PDF</a><a href="./assets/${current===2?'':l.num+'/'}transcript.md" download="CS336-L${l.num}-Transcript.md">逐字稿 MD</a>`:''}
    </div>
    ${chapter?`<div class="tabs"><a class="${!page?'active':''}" href="${path(current)}">中文笔记</a><a class="${page?'active':''}" href="${url(l.num,1)}">中英逐字稿 · ${pages.length} 页</a></div>`:''}

@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 from markdown_it import MarkdownIt
 from wide import build_wide
+from more_readers import build_more
 
 here=Path(__file__).resolve().parent
 out=here/'docs'
@@ -76,3 +77,4 @@ for src,name in [('guide/CS336-zh.pdf','course.pdf'),('lectures/02/bilingual.pdf
 print(f'{len(lectures)} entries, {len(pages)} bilingual pages')
 
 build_wide(out,pages,prep,sources,(root/'lectures/02/lecture_02.py.txt').read_text().splitlines())
+build_more(out,lessons['03'])

@@ -121,3 +121,7 @@ h2{font-size:24px;letter-spacing:0;margin:4px 0 13px}
 @media(min-width:470px) and (max-width:640px){
 .hero{background-size:110% auto}.hero:before{background:linear-gradient(180deg,#faf3e3 39%,transparent 69%)}
 }
+.wide-entry{display:flex;width:fit-content;gap:5px;align-items:center;color:var(--link);background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:600;border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.wide-entry:hover{color:var(--red);background:var(--wash)}
+@media(max-width:420px){.wide-entry{font-size:13px;gap:4px;padding:10px}.wide-entry svg{width:15px}}
+@media(max-width:355px){.wide-entry svg:first-child{display:none}.wide-entry{font-size:12px}}
