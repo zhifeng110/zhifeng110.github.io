@@ -83,6 +83,7 @@ function show(){
    </div>
    ${current===2?`<div class="tabs"><a class="${!page?'active':''}" href="#/cs336/02">中文笔记</a><a class="${page?'active':''}" href="#/cs336/02/1">双语详解 · 44 页</a></div>`:''}
    <div class="prose">${page?bilingual():summary(l)+edges()}</div>`;
+  if(page)mountLessonCode(content.querySelector('.bilingual'),notes.lectureSource);
   if(page)by('pageSelect').onchange=e=>location.hash=url('02',e.target.value);
   by('share').onclick=async()=>{const link=location.origin+location.pathname+url(l.num,page);try{await navigator.clipboard.writeText(link);toast('已复制本页链接')}catch{prompt('复制本页链接',link)}};
   if(m){reader.scrollIntoView({block:'start'});content.focus({preventScroll:true})}else window.scrollTo(0,0);
