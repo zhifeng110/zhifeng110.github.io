@@ -129,7 +129,40 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 .zh{font-size:15.5px;line-height:1.83}.recap{padding:12px 14px}
 }
 @media(max-width:385px){.bar{padding:0 10px}.brand svg,.tool svg{display:none}.actions{gap:10px}.folio span:last-child{display:none}}
-@media print{header,aside,.skip,.resources,footer{display:none!important}.layout{display:block}main{padding:0}article{break-before:page}article:first-child{break-before:auto}*{print-color-adjust:exact}}
+article+article{margin-top:clamp(56px,6vw,100px)}
+#progress{height:2px;position:absolute;left:0;bottom:-1px;background:var(--teal);width:100%;transform-origin:left;transform:scaleX(0)}
+.token.comment{color:#afc3d1;font-style:italic}
+.token.keyword,.token.boolean,.token.decorator{color:#f9accd}
+.token.function,.token.builtin,.token.call,.token.class-name{color:#85d7ff}
+.token.number{color:#ffcf81}
+.token.string{color:#9ae9c1}
+.token.operator{color:#d7bdff}
+.token.punctuation{color:#c7d9e2}
+.modes,.controls,.practice{display:flex;align-items:center;font-size:14px;margin-bottom:15px;gap:6px}
+.modes{border-bottom:1px solid var(--line);flex-wrap:wrap}
+.modes button{padding:4px 10px 7px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
+.modes button[aria-pressed=true]{border-color:var(--teal);font-weight:600;color:var(--teal)}
+.modes .experiment{color:var(--teal)}
+.modes .colab,.controls .reset{margin-left:auto}
+.colab,.practice,.hint{font-size:13px}
+.practice{justify-content:flex-end;margin:5px 0;color:var(--teal)}
+.lab{background:#f6f9fa;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.controls{padding:8px 13px;color:var(--teal);margin:0;gap:16px}
+.controls select{background:white;border-radius:4px;padding:4px 7px;border:1px solid #bbd4d0;font:inherit;color:inherit}
+.controls .run{background:var(--teal);color:#fff;border-radius:5px;padding:3px 13px}
+.editor{position:relative;background:var(--code)}
+.editor pre,.editor textarea{border:0;border-radius:0;font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;tab-size:4;line-height:1.63;font-size:14px;padding:16px;margin:0;letter-spacing:0;min-height:90px}
+.editor textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:white;overflow:hidden;outline-offset:-2px}
+.editor textarea:focus{outline:2px solid #4dbeae}
+.editor textarea::selection{background:#54adff55;color:transparent}
+output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;color:#095b4f;background:var(--mint);font:14px/1.65 ui-monospace,monospace;max-height:320px;overflow:auto}
+output.error{color:#992f2a;background:#fff0ed}
+.hint{padding:8px 14px;color:var(--sub)}
+@media(max-width:590px){
+.modes,.controls{font-size:13px;gap:5px}.modes button{padding:5px 3px}.controls{gap:12px}
+.hint,.colab{font-size:12px}.editor textarea,.editor pre{padding:12px;font-size:13px}
+}
+@media print{.modes,.practice,.lab{display:none!important}.source[hidden]{display:block!important}header,aside,.skip,.resources,footer{display:none!important}.layout{display:block}main{padding:0}article{break-before:page}article:first-child{break-before:auto}*{print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -140,7 +173,7 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 <button id="open" class="tool" aria-expanded="false" aria-controls="catalog"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/></svg>目录</button>
 <a class="tool pdf" href="https://zhifeng110.github.io/assets/pytorch.pdf" target="_blank" rel="noopener" title="查看原版 PDF"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>PDF</a>
 <div class="pager"><a id="prev" aria-label="上一页"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></a><span><b id="current">01</b> / 44</span><a id="next" aria-label="下一页"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></a></div>
-</div></div></header>
+</div></div><div id="progress"></div></header>
 <div class="layout">
 <div id="shade"></div>
 <aside id="catalog">
@@ -151,14 +184,14 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 <main>@@ARTICLES@@
 <details class="resources"><summary>跟练准备与符号说明</summary>@@PREP@@</details>
 <details class="resources"><summary>课程资料与字幕来源</summary>@@SOURCES@@</details>
-</main></div>
+<footer><span>第 2 讲 · 完</span><a href="#p01">回到开头 ↑</a></footer></main></div>
 <dialog id="figure"><button id="dismiss">关闭 ×</button><img alt=""></dialog>
 <script>
 const $=id=>document.getElementById(id);
 const pages=[...document.querySelectorAll('article')], links=[...document.querySelectorAll('nav a')];
 const mobile=matchMedia('(max-width:960px)');
 const index=pages.map(p=>p.textContent.toLowerCase());
-let pos=0;
+let pos=-1;
 function reveal(){
   const box=document.querySelector('nav'),link=links[pos];
   if(!link.offsetHeight)return;
@@ -172,21 +205,50 @@ function drawer(open){
   document.querySelector('header').inert=open;
   if(open){$('close').focus();reveal()}else if(mobile.matches)$('open').focus({preventScroll:true});
 }
-function go(){
-  const match=/^#p(\d{1,2})$/.exec(location.hash);
-  const page=match?Number(match[1]):1;
-  pos=page>=1&&page<=pages.length?page-1:0;
-  pages.forEach((p,i)=>{p.hidden=i!==pos;links[i].toggleAttribute('aria-current',i===pos)});
+function mark(i){
+  if(pos===i)return;
+  if(links[pos])links[pos].removeAttribute('aria-current');
+  pos=i;
   links[pos].setAttribute('aria-current','page');
   document.title=pages[pos].dataset.title+' · CS336 第 2 讲';
   $('current').textContent=String(pos+1).padStart(2,'0');
-  for(const [id,i] of [['prev',pos-1],['next',pos+1]]){
-    $(id).setAttribute('aria-disabled',!links[i]);
-    if(links[i])$(id).setAttribute('href',links[i].hash);else $(id).removeAttribute('href');
+  for(const [id,j] of [['prev',pos-1],['next',pos+1]]){
+    $(id).setAttribute('aria-disabled',!links[j]);
+    if(links[j])$(id).setAttribute('href',links[j].hash);else $(id).removeAttribute('href');
   }
-  if(document.body.classList.contains('drawer'))drawer(false);
-  reveal();window.scrollTo(0,0);
+  reveal();
 }
+function go(){
+  const match=/^#p(\d{1,2})$/.exec(location.hash);
+  const page=match?Number(match[1]):1;
+  if(document.body.classList.contains('drawer'))drawer(false);
+  mark(page>=1&&page<=pages.length?page-1:0);
+  if(match)pages[pos].scrollIntoView({block:'start'});
+  schedule();
+}
+let queued=false;
+function schedule(){
+  if(queued)return;
+  queued=true;
+  requestAnimationFrame(()=>{
+    queued=false;
+    const line=document.querySelector('header').offsetHeight+Math.min(140,innerHeight*.16);
+    let lo=0,hi=pages.length;
+    while(lo+1<hi){
+      const mid=(lo+hi)>>1;
+      if(pages[mid].getBoundingClientRect().top<=line)lo=mid;else hi=mid;
+    }
+    if(lo!==pos){
+      mark(lo);
+      try{history.replaceState(null,'',links[pos].hash)}catch{}
+    }
+    const height=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    $('progress').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/height))+')';
+  });
+}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
 $('search').oninput=()=>{
  const term=$('search').value.toLowerCase().trim();
  links.forEach((a,i)=>a.hidden=!index[i].includes(term));
@@ -201,7 +263,7 @@ document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#p"]');
  if(link&&link.hash===location.hash){e.preventDefault();go()}
  const skip=e.target.closest('[data-jump]');
- if(skip)pages[pos].querySelector(skip.dataset.jump).scrollIntoView();
+ if(skip)skip.closest("article").querySelector(skip.dataset.jump).scrollIntoView();
  const zoom=e.target.closest('.zoom');
  if(zoom){const img=$('figure').querySelector('img');img.src=zoom.firstChild.src;img.alt=zoom.firstChild.alt;$('figure').showModal()}
 });
@@ -210,13 +272,15 @@ $('figure').onclick=e=>{if(e.target===$('figure'))$('figure').close()};
 document.addEventListener('keydown',e=>{
  if($('figure').open)return;
  if(document.body.classList.contains('drawer')){if(e.key==='Escape')drawer(false);return}
- if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target.matches('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
    const target=links[pos+(e.key==='ArrowLeft'?-1:1)];
    if(target){e.preventDefault();location.hash=target.hash}
  }
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-window.addEventListener('hashchange',go);go();
+window.addEventListener('hashchange',go);
+@@SCRIPTS@@
+go();
 </script>
 </body></html>

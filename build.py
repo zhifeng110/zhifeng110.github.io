@@ -75,4 +75,4 @@ for src,name in [('guide/CS336-zh.pdf','course.pdf'),('lectures/02/bilingual.pdf
 (out/'.nojekyll').touch()
 print(f'{len(lectures)} entries, {len(pages)} bilingual pages')
 
-build_wide(out,pages,prep,sources)
+build_wide(out,pages,prep,sources,(root/'lectures/02/lecture_02.py.txt').read_text().splitlines())

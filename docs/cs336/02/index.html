@@ -129,7 +129,40 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 .zh{font-size:15.5px;line-height:1.83}.recap{padding:12px 14px}
 }
 @media(max-width:385px){.bar{padding:0 10px}.brand svg,.tool svg{display:none}.actions{gap:10px}.folio span:last-child{display:none}}
-@media print{header,aside,.skip,.resources,footer{display:none!important}.layout{display:block}main{padding:0}article{break-before:page}article:first-child{break-before:auto}*{print-color-adjust:exact}}
+article+article{margin-top:clamp(56px,6vw,100px)}
+#progress{height:2px;position:absolute;left:0;bottom:-1px;background:var(--teal);width:100%;transform-origin:left;transform:scaleX(0)}
+.token.comment{color:#afc3d1;font-style:italic}
+.token.keyword,.token.boolean,.token.decorator{color:#f9accd}
+.token.function,.token.builtin,.token.call,.token.class-name{color:#85d7ff}
+.token.number{color:#ffcf81}
+.token.string{color:#9ae9c1}
+.token.operator{color:#d7bdff}
+.token.punctuation{color:#c7d9e2}
+.modes,.controls,.practice{display:flex;align-items:center;font-size:14px;margin-bottom:15px;gap:6px}
+.modes{border-bottom:1px solid var(--line);flex-wrap:wrap}
+.modes button{padding:4px 10px 7px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
+.modes button[aria-pressed=true]{border-color:var(--teal);font-weight:600;color:var(--teal)}
+.modes .experiment{color:var(--teal)}
+.modes .colab,.controls .reset{margin-left:auto}
+.colab,.practice,.hint{font-size:13px}
+.practice{justify-content:flex-end;margin:5px 0;color:var(--teal)}
+.lab{background:#f6f9fa;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.controls{padding:8px 13px;color:var(--teal);margin:0;gap:16px}
+.controls select{background:white;border-radius:4px;padding:4px 7px;border:1px solid #bbd4d0;font:inherit;color:inherit}
+.controls .run{background:var(--teal);color:#fff;border-radius:5px;padding:3px 13px}
+.editor{position:relative;background:var(--code)}
+.editor pre,.editor textarea{border:0;border-radius:0;font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;tab-size:4;line-height:1.63;font-size:14px;padding:16px;margin:0;letter-spacing:0;min-height:90px}
+.editor textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:white;overflow:hidden;outline-offset:-2px}
+.editor textarea:focus{outline:2px solid #4dbeae}
+.editor textarea::selection{background:#54adff55;color:transparent}
+output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;color:#095b4f;background:var(--mint);font:14px/1.65 ui-monospace,monospace;max-height:320px;overflow:auto}
+output.error{color:#992f2a;background:#fff0ed}
+.hint{padding:8px 14px;color:var(--sub)}
+@media(max-width:590px){
+.modes,.controls{font-size:13px;gap:5px}.modes button{padding:5px 3px}.controls{gap:12px}
+.hint,.colab{font-size:12px}.editor textarea,.editor pre{padding:12px;font-size:13px}
+}
+@media print{.modes,.practice,.lab{display:none!important}.source[hidden]{display:block!important}header,aside,.skip,.resources,footer{display:none!important}.layout{display:block}main{padding:0}article{break-before:page}article:first-child{break-before:auto}*{print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -140,7 +173,7 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 <button id="open" class="tool" aria-expanded="false" aria-controls="catalog"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/></svg>目录</button>
 <a class="tool pdf" href="https://zhifeng110.github.io/assets/pytorch.pdf" target="_blank" rel="noopener" title="查看原版 PDF"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>PDF</a>
 <div class="pager"><a id="prev" aria-label="上一页"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></a><span><b id="current">01</b> / 44</span><a id="next" aria-label="下一页"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></a></div>
-</div></div></header>
+</div></div><div id="progress"></div></header>
 <div class="layout">
 <div id="shade"></div>
 <aside id="catalog">
@@ -152,9 +185,17 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 <div class="folio"><span>CS336　/　02　·　训练预算</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>01</span>训练之前，怎么预测结果？</h1><p class="meta"><strong>Scaling laws</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=0s">▶ 00:00–01:00</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=6">原讲义 L23</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 展示 Marin 实验结果和预测曲线</span><small>L23–24</small></summary><pre><code class="language-python">    text(&quot;Marin 1e23 FLOPs run finished and [matched forecasts](https://x.com/WilliamBarrHeld/status/2039373983632814318)&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab01">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0201" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 展示 Marin 实验结果和预测曲线</span><small>L23–24</small></summary><pre><code class="language-python">    text(&quot;Marin 1e23 FLOPs run finished and [matched forecasts](https://x.com/WilliamBarrHeld/status/2039373983632814318)&quot;)
     image(&quot;https://pbs.twimg.com/media/HE1P1HmaUAAjLXF?format=jpg&amp;name=medium&quot;, width=700)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab01" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 01 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000"># 在同一计算预算下，找出验证损失最低的模型（示例数据）
+runs = {1: 2.86, 3: 2.61, 7: 2.53, 13: 2.64}
+best = min(runs, key=runs.get)
+print(&quot;最佳模型&quot;, best, &quot;B，验证损失&quot;, runs[best])</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=5s">▶ 00:05</a></div><blockquote lang="en"><p>I hope everyone is staying dry. I'm not. So as I mentioned last time, the Marin project had a 1e23 FLOPs which was running, and it finished. And it actually matched the forecast. So remember we were running this. Each of these curves is essentially IsoFLOPs curve, which is a bunch of smaller model runs.</p></blockquote><p class="zh">希望你们都没淋到雨。我反正是淋到了。上次我提到，Marin 项目正在跑一次计算量为 10²³ FLOPs 的训练。现在跑完了，结果真的和预测吻合。还记得我们当时在跑的实验吧？图中每条曲线基本上都是一条等计算量曲线，由许多较小模型的实验结果组成。</p></section>
@@ -166,12 +207,13 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 <p class="recap"><strong>用英语复述</strong>　At a fixed compute budget, a bigger model leaves room for fewer training tokens.<br />
 计算预算固定，模型越大，能用于训练的 token 就越少。</p>
 
-<footer><span></span><span>01　/　44</span><a href="#p02">下一页 →</a></footer>
+
 </article><article id="p02" data-title="先算两笔账，再启动训练">
 <div class="folio"><span>CS336　/　02　·　训练预算</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>02</span>先算两笔账，再启动训练</h1><p class="meta"><strong>Resource accounting</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=60s">▶ 01:00–01:58</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=10">原讲义 L29、30</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 提出训练预算问题</span><small>L26–33</small></summary><pre><code class="language-python">    text(&quot;Last lecture: overview, tokenization&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab02">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0202" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 提出训练预算问题</span><small>L26–33</small></summary><pre><code class="language-python">    text(&quot;Last lecture: overview, tokenization&quot;)
     text(&quot;Today: resource accounting (systems)&quot;)
 
     text(&quot;Recall: what's the best model one can train given fixed resources (compute, memory)?&quot;)
@@ -204,7 +246,13 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
     # More memory optimizations
     gradient_accumulation()
     activation_checkpointing()
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab02" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 02 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">N, T = 7e9, 150e9
+print(&quot;训练计算量&quot;, 6 * N * T, &quot;FLOPs&quot;)
+print(&quot;每参数 12 字节时，训练状态占&quot;, 12 * N / 1e9, &quot;GB&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=60s">▶ 01:00</a></div><blockquote lang="en"><p>So last lecture I gave an overview of the entire class. And we are talking about tokenization, which is going to be on the first assignment. Today, I want to talk about resource accounting, which is going to be more on the systems side of things. So to recall, the main thing we're trying to do is train the best model we can given a finite set of resources, which could be compute, memory, sometimes data.</p></blockquote><p class="zh">上一讲我概述了整门课，还讲了分词，这是第一次作业的内容。今天我想讲资源核算，更偏向系统。回想一下，我们主要想做的，是用有限的资源训练出尽可能好的模型。资源可以是算力、内存，有时也包括数据。</p></section>
@@ -215,19 +263,34 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 <p class="recap"><strong>用英语复述</strong>　Estimate peak memory and training time separately.<br />
 峰值显存和训练时间需要分开估算。</p>
 
-<footer><a href="#p01">← 上一页</a><span>02　/　44</span><a href="#p03">下一页 →</a></footer>
+
 </article><article id="p03" data-title="70B 模型要训练多少天？">
 <div class="folio"><span>CS336　/　02　·　训练预算</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>03</span>70B 模型要训练多少天？</h1><p class="meta"><strong>Training time</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=118s">▶ 01:58–02:50</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=15">原讲义 L72</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 按参数和数据量估算训练天数</span><small>L71–77</small></summary><pre><code class="language-python">def motivating_questions():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab03">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0203" rel="noopener" target="_blank" title="打开本节课堂计算版">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 按参数和数据量估算训练天数</span><small>L71–77</small></summary><pre><code class="language-python">def motivating_questions():
     text(&quot;**Question**: How long would it take to train a 70B parameter model on 15T tokens on 1024 B100s?&quot;)
     total_flops = 6 * 70e9 * 15e12  # @inspect total_flops
     h100_flop_per_sec = 1979e12 / 2
     mfu = 0.5
     flops_per_day = h100_flop_per_sec * mfu * 1024 * 60 * 60 * 24  # @inspect flops_per_day
     days = total_flops / flops_per_day  # @inspect days
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab03" hidden>
+<div class="controls"><select aria-label="选择运行内容"><option>跟练示例</option><option data-code="# 课堂 L73–77
+total_flops = 6 * 70e9 * 15e12  # @inspect total_flops
+print(&quot;total_flops =&quot;, total_flops)
+h100_flop_per_sec = 1979e12 / 2
+mfu = 0.5
+flops_per_day = h100_flop_per_sec * mfu * 1024 * 60 * 60 * 24  # @inspect flops_per_day
+print(&quot;flops_per_day =&quot;, flops_per_day)
+days = total_flops / flops_per_day  # @inspect days
+print(&quot;days =&quot;, days)">课堂计算版</option></select><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 03 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">N, T = 70e9, 15e12
+speed = 1024 * 989.5e12 * 0.5
+print(round(6*N*T / speed / 86400, 2))  # 143.93</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=118s">▶ 01:58</a></div><blockquote lang="en"><p>Just to give you a taste of the type of questions you will hopefully be able to answer by the end of the class, so here's a question. How long would it take to train a 70 billion parameter model on 15 trillion tokens on 1024-- actually, this should be H100. So how do you answer that? Well, there's a formula, which we'll talk about how you can get the number of FLOPs to be 6 times the number of parameters times the number of tokens.</p></blockquote><p class="zh">先让你们感受一下，希望学完之后你们能回答什么样的问题。比如，用 1,024 张——这里其实应该写 H100——训练一个 700 亿参数的模型，让它读 15 万亿个 token，要花多久？怎么答呢？有一个公式，后面会讲它的来历。浮点运算次数约为 6 乘以参数个数，再乘以 token 数。</p></section>
@@ -238,24 +301,36 @@ blockquote{font-size:15px;padding:10px 13px;line-height:1.64}
 <pre><code class="language-python">N, T = 70e9, 15e12
 speed = 1024 * 989.5e12 * 0.5
 print(round(6*N*T / speed / 86400, 2))  # 143.93
-</code></pre>
+</code></pre><div class="practice"><button class="try" data-practice="lab03">编辑并运行 ↑</button></div>
 <p><strong>留意</strong>　如果有效利用率从 50% 降到 25%，训练时间约翻倍。换成另一款卡时，必须重新查对应精度的峰值。</p>
 <p class="recap"><strong>用英语复述</strong>　Divide total work by sustained throughput across all GPUs.<br />
 总运算量除以所有 GPU 的持续有效吞吐率，就得到所需时间。</p>
 
-<footer><a href="#p02">← 上一页</a><span>03　/　44</span><a href="#p04">下一页 →</a></footer>
+
 </article><article id="p04" data-title="8 张 80 GB 的卡能训练多大模型？">
 <div class="folio"><span>CS336　/　02　·　训练预算</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>04</span>8 张 80 GB 的卡能训练多大模型？</h1><p class="meta"><strong>Memory budget</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=170s">▶ 02:50–04:43</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=21">原讲义 L79、83</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 计算八卡可容纳的参数量并说明估算条件</span><small>L79–85</small></summary><pre><code class="language-python">    text(&quot;**Question**: What's the largest model that can you can train on 8 H100s using AdamW (naively)?&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab04">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0204" rel="noopener" target="_blank" title="打开本节课堂计算版">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 计算八卡可容纳的参数量并说明估算条件</span><small>L79–85</small></summary><pre><code class="language-python">    text(&quot;**Question**: What's the largest model that can you can train on 8 H100s using AdamW (naively)?&quot;)
     h100_bytes = 80e9  # @inspect h100_bytes
     bytes_per_parameter = 2 + 2 + (4 + 4)  # parameters, gradients, optimizer state  @inspect bytes_per_parameter
     num_parameters = (h100_bytes * 8) / bytes_per_parameter  # @inspect num_parameters
     text(&quot;Caveat: activations are not accounted for (depends on batch size and sequence length).&quot;)
 
     text(&quot;This is a rough back-of-the-envelope calculation.&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab04" hidden>
+<div class="controls"><select aria-label="选择运行内容"><option>跟练示例</option><option data-code="# 课堂 L80–82
+h100_bytes = 80e9  # @inspect h100_bytes
+print(&quot;h100_bytes =&quot;, h100_bytes)
+bytes_per_parameter = 2 + 2 + (4 + 4)  # parameters, gradients, optimizer state  @inspect bytes_per_parameter
+print(&quot;bytes_per_parameter =&quot;, bytes_per_parameter)
+num_parameters = (h100_bytes * 8) / bytes_per_parameter  # @inspect num_parameters
+print(&quot;num_parameters =&quot;, num_parameters)">课堂计算版</option></select><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 04 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">budget = 8 * 80e9
+print(budget / (2+2+4+4) / 1e9)  # 53.33 B</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=170s">▶ 02:50</a></div><blockquote lang="en"><p>Here's another question. What's the largest model you can train on H100s using AdamW? So you can look at, well, H100s have 80 gigabytes of each VM memory, the number of bytes per parameter, which is 2 plus 2 plus 4 plus 4.</p></blockquote><p class="zh">再问一个问题。用 H100 和 AdamW，最大能训练多大的模型？每张 H100 有 80 GB 显存，每个参数占用的字节数是 2 加 2 加 4 加 4。</p></section>
@@ -268,17 +343,18 @@ print(round(6*N*T / speed / 86400, 2))  # 143.93
 <p><strong>跟练示例</strong></p>
 <pre><code class="language-python">budget = 8 * 80e9
 print(budget / (2+2+4+4) / 1e9)  # 53.33 B
-</code></pre>
+</code></pre><div class="practice"><button class="try" data-practice="lab04">编辑并运行 ↑</button></div>
 <p><strong>留意</strong>　普通数据并行通常会在各卡复制一整套模型状态。只有相应状态被切分，才能把多卡容量加起来算。这里还忽略了临时工作区和可能存在的 FP32 主权重。</p>
 <p class="recap"><strong>用英语复述</strong>　Replicating the model on every GPU limits you to the memory of one GPU.<br />
 若各卡完整复制模型，就要按单卡容量判断能否装下。</p>
 
-<footer><a href="#p03">← 上一页</a><span>04　/　44</span><a href="#p05">下一页 →</a></footer>
+
 </article><article id="p05" data-title="张量里装的是什么？">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>05</span>张量里装的是什么？</h1><p class="meta"><strong>Tensors</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=283s">▶ 04:43–05:33</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=34">原讲义 L89、90</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 模型里有哪些张量</span><small>L88–93</small></summary><pre><code class="language-python">def tensors_basics():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab05">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0205" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 模型里有哪些张量</span><small>L88–93</small></summary><pre><code class="language-python">def tensors_basics():
     text(&quot;Tensors are the basic building block for storing everything:&quot;)
     text(&quot;- parameters, gradients, optimizer state, data, activations.&quot;)
 
@@ -287,7 +363,13 @@ print(budget / (2+2+4+4) / 1e9)  # 53.33 B
 </code></pre></details><details class="step" open><summary><span>02 · 对照向量、矩阵与维度</span><small>L95–97</small></summary><pre><code class="language-python">    x = torch.zeros(4)     # vector @inspect x
     x = torch.zeros(4, 8)  # matrix @inspect x
     x = torch.zeros(4, 8)  # rank-3 tensor @inspect x
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab05" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 05 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">from math import prod
+shape = (2, 4, 8)
+print(&quot;维度数&quot;, len(shape), &quot;元素数&quot;, prod(shape))</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=283s">▶ 04:43</a></div><blockquote lang="en"><p>So let's get into things. So let's start bottom up and start building up. So what is at the bottom? At the bottom are tensor. So tensors are the building block of storing everything. If you have parameters gradients, optimizer states, data activation, everything essentially is a tensor. So for example, you can take a look at the DeepSeek 3.2 model.</p></blockquote><p class="zh">那我们开始吧。从底层一点点往上搭。最底层是什么？是张量。张量是存放一切的基本单元。参数、梯度、优化器状态、数据、激活值，基本都是张量。举个例子，你可以去看 DeepSeek 3.2 的模型。</p></section>
@@ -297,17 +379,18 @@ print(budget / (2+2+4+4) / 1e9)  # 53.33 B
 <p><strong>跟练示例</strong></p>
 <pre><code class="language-python">x = torch.zeros(2, 4, 8)
 print(x.ndim, x.numel())  # 3 64
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0205" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　课堂源码第 97 行标注为三维，但实际仍生成二维矩阵。三维写法可参考上方跟练示例。</p>
 <p class="recap"><strong>用英语复述</strong>　Shape tells you how many entries lie along each axis.<br />
 形状告诉你每根轴上有多少个元素。</p>
 
-<footer><a href="#p04">← 上一页</a><span>05　/　44</span><a href="#p06">下一页 →</a></footer>
+
 </article><article id="p06" data-title="读懂 FP32 的 32 个比特">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>06</span>读懂 FP32 的 32 个比特</h1><p class="meta"><strong>Floating point</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=333s">▶ 05:33–07:11</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=48">原讲义 L106</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 认识默认浮点类型</span><small>L100–108</small></summary><pre><code class="language-python">def tensors_memory():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab06">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0206" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 认识默认浮点类型</span><small>L100–108</small></summary><pre><code class="language-python">def tensors_memory():
     text(&quot;Almost everything (parameters, gradients, activations, optimizer states) are stored as floating point numbers.&quot;)
 
     text(&quot;## float32&quot;)
@@ -323,7 +406,14 @@ print(x.ndim, x.numel())  # 3 64
     assert x.numel() == 4 * 8
     assert x.element_size() == 4  # Float is 4 bytes
     assert get_memory_usage(x) == 4 * 8 * 4  # 128 bytes
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab06" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 06 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">import struct
+bits = int.from_bytes(struct.pack(&quot;&gt;f&quot;, -3.25), &quot;big&quot;)
+s = f&quot;{bits:032b}&quot;
+print(&quot;符号位&quot;, s[0], &quot;指数&quot;, s[1:9], &quot;尾数&quot;, s[9:])</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=333s">▶ 05:33</a></div><blockquote lang="en"><p>OK. So let's talk about how much tensors take to store. So it depends on the type of tensor. So in general, we're going to be dealing with tensors that store floating point, but tensors can also store integers and other types.</p></blockquote><p class="zh">好，来谈谈存一个张量要多少空间。这取决于张量的类型。通常我们会处理存浮点数的张量，不过张量也能存整数和其他类型。</p></section>
@@ -337,12 +427,13 @@ print(x.ndim, x.numel())  # 3 64
 <p class="recap"><strong>用英语复述</strong>　The exponent controls the scale of a floating-point number.<br />
 指数决定浮点数的数量级。</p>
 
-<footer><a href="#p05">← 上一页</a><span>06　/　44</span><a href="#p07">下一页 →</a></footer>
+
 </article><article id="p07" data-title="一块权重矩阵占多少显存？">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>07</span>一块权重矩阵占多少显存？</h1><p class="meta"><strong>Storage</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=431s">▶ 07:11–08:04</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=52">原讲义 L111</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 计算小矩阵的存储量</span><small>L110–116</small></summary><pre><code class="language-python">    text(&quot;Let's examine memory usage of these tensors.&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab07">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0207" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 计算小矩阵的存储量</span><small>L110–116</small></summary><pre><code class="language-python">    text(&quot;Let's examine memory usage of these tensors.&quot;)
     text(&quot;Memory is determined by the (i) number of values and (ii) data type of each value.&quot;)
     x = torch.zeros(4, 8)  # @inspect x
     assert x.dtype == torch.float32  # Default type
@@ -353,7 +444,13 @@ print(x.ndim, x.numel())  # 3 64
     assert get_memory_usage(torch.empty(12288 * 4, 12288)) == 2304 * 1024 * 1024  # 2.3 GB @stepover
 </code></pre></details><details class="step" open><summary><span>03 · 查看字节数的计算函数</span><small>L818–819</small></summary><pre><code class="language-python">def get_memory_usage(x: torch.Tensor):
     return x.numel() * x.element_size()
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab07" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 07 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">rows, cols = 12288 * 4, 12288
+for size in (4, 2, 1):
+    print(size, &quot;字节/元素 →&quot;, rows * cols * size / 2**20, &quot;MiB&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=431s">▶ 07:11</a></div><blockquote lang="en"><p>So before we get to other types, let's just look at float32. So let's construct a 4 by 8 matrix. By default, the type of tensor you create is float32. So if you want something else, you should declare it. And the memory usage is just the number of elements times the element size here, which is 4 bytes for a 32-bit number.</p></blockquote><p class="zh">看其他类型之前，先看 float32。构造一个 4 行 8 列的矩阵。默认创建出来的张量是 float32，想用别的类型就要声明。内存占用等于元素个数乘以每个元素的大小。这里一个 32 位的数占 4 字节。</p></section>
@@ -363,17 +460,18 @@ print(x.ndim, x.numel())  # 3 64
 <p><strong>跟练示例</strong></p>
 <pre><code class="language-python">x = torch.ones(4, 8, dtype=torch.float32)
 print(x.numel() * x.element_size())  # 128
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0207" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　硬件宣传常用十进制 GB，即 10⁹ 字节。系统工具还常显示二进制 GiB，即 2³⁰ 字节。相同数据用两种单位会得到不同数字。</p>
 <p class="recap"><strong>用英语复述</strong>　Multiply the number of elements by the bytes per element.<br />
 把元素总数乘以单个元素的字节数。</p>
 
-<footer><a href="#p06">← 上一页</a><span>07　/　44</span><a href="#p08">下一页 →</a></footer>
+
 </article><article id="p08" data-title="FP16 省了一半空间，小数去哪了？">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>08</span>FP16 省了一半空间，小数去哪了？</h1><p class="meta"><strong>Underflow</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=484s">▶ 08:04–09:53</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=66">原讲义 L124、127</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 创建半精度张量并核对占用</span><small>L121–126</small></summary><pre><code class="language-python">    text(&quot;## float16&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab08">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0208" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 创建半精度张量并核对占用</span><small>L121–126</small></summary><pre><code class="language-python">    text(&quot;## float16&quot;)
     link(title=&quot;Wikipedia&quot;, url=&quot;https://en.wikipedia.org/wiki/Half-precision_floating-point_format&quot;)
     image(&quot;images/fp16.png&quot;, width=400)
     text(&quot;The float16 data type (also known as fp16 or half precision) cuts down the memory.&quot;)
@@ -383,7 +481,14 @@ print(x.numel() * x.element_size())  # 128
     x = torch.tensor([1e-8], dtype=torch.float16)  # @inspect x
     assert x == 0  # Underflow!
     text(&quot;If this happens when you train, you can get instability.&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab08" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 08 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">import struct
+for x in (1e-4, 1e-7, 1e-8):
+    half = struct.unpack(&quot;e&quot;, struct.pack(&quot;e&quot;, x))[0]
+    print(x, &quot;→ FP16&quot;, half)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=484s">▶ 08:04</a></div><blockquote lang="en"><p>OK. So since we're interested in efficiency, we want to generally reduce the amount of storage. And we'll see that as you reduce the precision, you actually save memory. And you also save time because operating on 16 bits is going to be faster, let's say, twice as fast, but not always.</p></blockquote><p class="zh">既然关心效率，我们一般就想减少存储用量。降低精度确实能省内存，也能省时间，因为做 16 位运算更快。比如说，可能快一倍，不过并不总是这样。</p></section>
@@ -396,17 +501,18 @@ print(x.numel() * x.element_size())  # 128
 <p><strong>跟练示例</strong></p>
 <pre><code class="language-python">x = torch.tensor([1e-8])
 print(x.half().float())  # tensor([0.])
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0208" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　如果很多微小梯度都变成 0，训练信号就会丢失。FP16 训练常把损失临时放大，反向后再把梯度缩回去，这叫损失缩放。</p>
 <p class="recap"><strong>用英语复述</strong>　A very small gradient may round to zero.<br />
 很小的梯度可能被舍入为零。</p>
 
-<footer><a href="#p07">← 上一页</a><span>08　/　44</span><a href="#p09">下一页 →</a></footer>
+
 </article><article id="p09" data-title="BF16 为什么能保留更小的数？">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>09</span>BF16 为什么能保留更小的数？</h1><p class="meta"><strong>Range and precision</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=593s">▶ 09:53–11:00</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=77">原讲义 L136、137</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 对比 BF16 的位分配并验证小数是否保留</span><small>L132–139</small></summary><pre><code class="language-python">    text(&quot;## bfloat16&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab09">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0209" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 对比 BF16 的位分配并验证小数是否保留</span><small>L132–139</small></summary><pre><code class="language-python">    text(&quot;## bfloat16&quot;)
     link(title=&quot;Wikipedia&quot;, url=&quot;https://en.wikipedia.org/wiki/Bfloat16_floating-point_format&quot;)
     image(&quot;images/bf16.png&quot;, width=400)
     text(&quot;Google Brain developed bfloat (brain floating point) in 2018 to address this issue.&quot;)
@@ -414,7 +520,16 @@ print(x.half().float())  # tensor([0.])
     text(&quot;The only catch is that the resolution is worse, but this matters less for deep learning.&quot;)
     x = torch.tensor([1e-8], dtype=torch.bfloat16)  # @inspect x
     assert x != 0  # No underflow!
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab09" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 09 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">import struct
+# 有限正数，从 FP32 舍入到 BF16，恰好居中时取偶数
+for x in (1e-8, 1.001, 1.01):
+    bits = int.from_bytes(struct.pack(&quot;&gt;f&quot;, x), &quot;big&quot;)
+    hi = (bits + 32767 + ((bits &gt;&gt; 16) &amp; 1)) &gt;&gt; 16
+    print(x, &quot;→ BF16&quot;, struct.unpack(&quot;&gt;f&quot;, (hi &lt;&lt; 16).to_bytes(4, &quot;big&quot;))[0])</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=593s">▶ 09:53</a></div><blockquote lang="en"><p>So bfloat16 was invented. So this was developed in actually 2018 to address this issue. And the observation was that well, let's not compromise on the number of bits. The number of bits is going to be the same as fp16. But we're going to shift some of the bits from the mantissa to the exponent.</p></blockquote><p class="zh">于是就有了 bfloat16。它是 2018 年为解决这个问题开发出来的。思路是，总位数别变，仍跟 FP16 一样，但把尾数的几位挪给指数。</p></section>
@@ -426,17 +541,18 @@ print(x.half().float())  # tensor([0.])
 <p><strong>跟练示例</strong></p>
 <pre><code class="language-python">x = torch.tensor([1e-8, 1.001])
 print(x.bfloat16().float())  # 约 [1.001e-8, 1.0]
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0209" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　范围和精度要分开看。BF16 可以表示接近 10⁻⁸ 的数，但在 1 附近，1.001 和 1 可能会被存成同一个值。</p>
 <p class="recap"><strong>用英语复述</strong>　A wider range does not guarantee finer precision.<br />
 能表示更大的范围，并不保证能分辨更细微的差别。</p>
 
-<footer><a href="#p08">← 上一页</a><span>09　/　44</span><a href="#p10">下一页 →</a></footer>
+
 </article><article id="p10" data-title="混合精度怎么分工？">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>10</span>混合精度怎么分工？</h1><p class="meta"><strong>Mixed precision</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=660s">▶ 11:00–13:06</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=85">原讲义 L146、147</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 分配参数与优化器精度</span><small>L141–147</small></summary><pre><code class="language-python">    text(&quot;Implications on training:&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab10">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0210" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 分配参数与优化器精度</span><small>L141–147</small></summary><pre><code class="language-python">    text(&quot;Implications on training:&quot;)
     text(&quot;- Training with float32 works, but requires lots of memory.&quot;)
     text(&quot;- Training with fp8, float16 and even bfloat16 is risky, and you can get instability.&quot;)
 
@@ -445,7 +561,13 @@ print(x.bfloat16().float())  # 约 [1.001e-8, 1.0]
     text(&quot;- Use fp32 for optimizer states&quot;)
 </code></pre></details><details class="step" open><summary><span>02 · 了解自动混合精度</span><small>L149–150</small></summary><pre><code class="language-python">    text(&quot;Pytorch has an automatic mixed precision (AMP) library. &quot;), link(title=&quot;docs&quot;, url=&quot;https://pytorch.org/docs/stable/amp.html&quot;)
     text(&quot;Tries to cast things into bf16 when safe (matmuls, not exp).&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab10" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 10 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000"># 每个参数对应权重、梯度、两份 Adam 状态
+for sizes in [(4, 4, 4, 4), (2, 2, 4, 4)]:
+    print(sizes, &quot;→&quot;, sum(sizes) * 7e9 / 1e9, &quot;GB&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=660s">▶ 11:00</a></div><blockquote lang="en"><p>So OK. So to summarize, what are the implications for training? So you can absolutely train with float32. And if you're training a small model, you probably just-- and you don't want to worry about it, just float32 is fine. But it requires 4 bytes of-- sorry, 4 bytes of memory per float.</p></blockquote><p class="zh">好，总结一下，这对训练有什么影响？完全可以用 float32 训练。如果模型很小，又不想操心这些事，用 float32 就行。但它需要 4 个字节的——抱歉，每个浮点数需要 4 字节内存。</p></section>
@@ -461,22 +583,28 @@ print(x.bfloat16().float())  # 约 [1.001e-8, 1.0]
     with torch.autocast(&quot;cuda&quot;, dtype=torch.bfloat16):
         y = x @ x
     print(x.dtype, y.dtype)  # float32, bfloat16
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0210" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　PyTorch 的 autocast 按算子选择计算类型。进入这个上下文并不意味着所有参数、梯度和优化器状态都永久改成了 BF16。</p>
 <p class="recap"><strong>用英语复述</strong>　The compute type of an operation may differ from the storage type of its inputs.<br />
 算子的计算类型可能与输入的存储类型不同。</p>
 
-<footer><a href="#p09">← 上一页</a><span>10　/　44</span><a href="#p11">下一页 →</a></footer>
+
 </article><article id="p11" data-title="FP8 的 E4M3 和 E5M2 怎么读？">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>11</span>FP8 的 E4M3 和 E5M2 怎么读？</h1><p class="meta"><strong>FP8 formats</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=786s">▶ 13:06–13:43</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=92">原讲义 L155</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 对照两种 FP8 格式</span><small>L152–156</small></summary><pre><code class="language-python">    text(&quot;## fp8&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab11">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0211" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 对照两种 FP8 格式</span><small>L152–156</small></summary><pre><code class="language-python">    text(&quot;## fp8&quot;)
     text(&quot;In 2022, fp8 was standardized, motivated by machine learning workloads [primer](https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/examples/fp8_primer.html).&quot;)
     image(&quot;https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/_images/fp8_formats.png&quot;, width=400)
     text(&quot;H100s support two variants of FP8: E4M3 (range [-448, 448]) and E5M2 ([-57344, 57344]).&quot;)
     text(&quot;Reference: &quot;), link(&quot;https://arxiv.org/pdf/2209.05433.pdf&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab11" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 11 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">for exponent, mantissa in [(4, 3), (5, 2)]:
+    print(&quot;总位数&quot;, 1 + exponent + mantissa, &quot;在 1 附近的步长&quot;, 2**-mantissa)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=786s">▶ 13:06</a></div><blockquote lang="en"><p>OK. So we could do bf16 I think is probably where this class will end. But if you're feeling very adventurous, you can go farther. So fp8, this was introduced four years ago. It actually has been standardized. So if you look at fp8, there's actually two versions because depending on if you need more dynamic range or more resolution.</p></blockquote><p class="zh">好，我想这门课讲精度大概到 BF16 就够了。要是你很有探索精神，还能继续往下。FP8 是四年前推出的，已经标准化了。仔细看会发现它有两个版本，取决于你更需要动态范围还是分辨率。</p></section>
@@ -488,12 +616,13 @@ print(x.bfloat16().float())  # 约 [1.001e-8, 1.0]
 <p class="recap"><strong>用英语复述</strong>　An extra exponent bit increases the range of representable magnitudes.<br />
 多一位指数就可以覆盖更宽的数量级。</p>
 
-<footer><a href="#p10">← 上一页</a><span>11　/　44</span><a href="#p12">下一页 →</a></footer>
+
 </article><article id="p12" data-title="NVFP4 只有 4 位，如何表示不同量级？">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>12</span>NVFP4 只有 4 位，如何表示不同量级？</h1><p class="meta"><strong>Block scaling</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=823s">▶ 13:43–17:02</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=96">原讲义 L160、162</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 查看可取值、分块缩放和模型实例</span><small>L158–165</small></summary><pre><code class="language-python">    text(&quot;## fp4&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab12">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0212" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 查看可取值、分块缩放和模型实例</span><small>L158–165</small></summary><pre><code class="language-python">    text(&quot;## fp4&quot;)
     text(&quot;In 2025, NVIDIA developed [nvfp4](https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/)&quot;)
     text(&quot;Only 4 bits per value!&quot;)
     text(&quot;Values: -6, -4, -3, -2, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2, 3, 4, 6&quot;)
@@ -501,7 +630,13 @@ print(x.bfloat16().float())  # 约 [1.001e-8, 1.0]
     text(&quot;Nemotron 3 Super was trained in NVFP4 &quot;), link(nemotron_3_2025)
 
     text(&quot;Some of this is done in NVIDIA libraries outside of user control.&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab12" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 12 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000"># 每 16 个 4 位值共用一个 8 位缩放因子
+block, scale_bits = 16, 8
+print(&quot;平均每个值占&quot;, 4 + scale_bits / block, &quot;位（不计全局缩放）&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=823s">▶ 13:43</a></div><blockquote lang="en"><p>And most recently, you can actually go down to fp4. So last year, NVIDIA developed nvfp4, and there's only 4 bits per value. So if you just to-- so we're on the same page. 4 bits is not a lot. I can write all the values down on a single line here between minus 6 and 6. So that's not very much precision. Now there's a little bit of a cheat here.</p></blockquote><p class="zh">最近甚至可以降到 FP4。去年 NVIDIA 开发出 NVFP4，每个数只有 4 位。为了让大家有共同的概念，4 位真的很少。所有可能的值我一行就能写完，范围在 −6 到 6 之间。精度相当有限。这里其实用了一个小技巧。</p></section>
@@ -518,12 +653,13 @@ print(x.bfloat16().float())  # 约 [1.001e-8, 1.0]
 <p class="recap"><strong>用英语复述</strong>　A scale factor lets a block of values share a local unit of measurement.<br />
 缩放因子让一组数共用一个适合自己的计量单位。</p>
 
-<footer><a href="#p11">← 上一页</a><span>12　/　44</span><a href="#p13">下一页 →</a></footer>
+
 </article><article id="p13" data-title="张量现在住在 CPU 还是 GPU？">
 <div class="folio"><span>CS336　/　02　·　张量与精度</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>13</span>张量现在住在 CPU 还是 GPU？</h1><p class="meta"><strong>Device placement</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1022s">▶ 17:02–18:05</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=104">原讲义 L169、190</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 确认 CPU 上的初始张量</span><small>L168–174</small></summary><pre><code class="language-python">def tensors_on_gpus():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab13">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0213" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 确认 CPU 上的初始张量</span><small>L168–174</small></summary><pre><code class="language-python">def tensors_on_gpus():
     text(&quot;By default, tensors are stored in CPU memory.&quot;)
     x = torch.zeros(32, 32)
     assert x.device == torch.device(&quot;cpu&quot;)
@@ -549,7 +685,13 @@ print(x.bfloat16().float())  # 约 [1.001e-8, 1.0]
     new_memory_allocated = torch.cuda.memory_allocated()  # @inspect new_memory_allocated
     memory_used = new_memory_allocated - memory_allocated  # @inspect memory_used
     assert memory_used == 2 * (32 * 32 * 4)  # 2 32x32 matrices of 4-byte floats
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab13" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 13 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000"># 只计算数据，忽略显存分配器的额外开销
+rows, cols, copies = 32, 32, 2
+print(&quot;搬到 GPU 的数据&quot;, rows * cols * copies * 4, &quot;字节&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1022s">▶ 17:02</a></div><blockquote lang="en"><p>So we talked about tensors. And the memory calculus is pretty simple, just the number of elements times however much memory each element takes up. So by default, the tensors you create in PyTorch are going to be on CPU. And of course, you have to-- if you want things to go fast, you want to move them to GPU.</p></blockquote><p class="zh">我们刚才讲了张量。内存怎么算很简单，元素个数乘以每个元素占的空间。默认在 PyTorch 里创建的张量位于 CPU 上。想让计算跑得快，当然就得把它们移到 GPU 上去。</p></section>
@@ -562,17 +704,18 @@ print(x.bfloat16().float())  # 约 [1.001e-8, 1.0]
 <pre><code class="language-python">device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
 x = torch.ones(3, 4, device=device)
 print(x.device)
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0213" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　常见错误是写了 x.to(device) 却没有接住返回值。跨设备复制还会占用传输时间，循环里频繁搬动大张量会拖慢训练。</p>
 <p class="recap"><strong>用英语复述</strong>　Create tensors where you intend to use them.<br />
 尽量直接在准备执行计算的设备上创建张量。</p>
 
-<footer><a href="#p12">← 上一页</a><span>13　/　44</span><a href="#p14">下一页 →</a></footer>
+
 </article><article id="p14" data-title="einops 为什么要给维度起名字？">
 <div class="folio"><span>CS336　/　02　·　einops</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>14</span>einops 为什么要给维度起名字？</h1><p class="meta"><strong>Named axes</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1085s">▶ 18:05–19:17</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=124">原讲义 L202、212</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 用转置完成批量乘法</span><small>L211–217</small></summary><pre><code class="language-python">def einops_motivation():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab14">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0214" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 用转置完成批量乘法</span><small>L211–217</small></summary><pre><code class="language-python">def einops_motivation():
     text(&quot;Easy to mess up the dimensions (what is -2, -1?)...&quot;)
     text(&quot;Traditional PyTorch code:&quot;)
     x = torch.ones(2, 2, 3)      # batch seq hidden  @inspect x
@@ -589,7 +732,16 @@ print(x.device)
     einops_einsum()
     einops_reduce()
     einops_rearrange()
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab14" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 14 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">batch, seq, hidden = 2, 3, 4
+x = [[[100*b + 10*s + h for h in range(hidden)]
+      for s in range(seq)] for b in range(batch)]
+y = [list(zip(*sample)) for sample in x]
+print(&quot;交换后&quot;, len(y), len(y[0]), len(y[0][0]))
+print(x[0][1][2], y[0][2][1])</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1085s">▶ 18:05</a></div><blockquote lang="en"><p>So before talking about FLOPs accounting for the tensor operations, let's take a little bit of a digression to talk about einops. So how many of you are familiar used einops before? OK. So maybe 2/3. OK. Good. So the motivation behind einops, for those of you who might not be indoctrinated is, it's very easy to mess up.</p></blockquote><p class="zh">在给张量运算统计 FLOPs 之前，我们先岔开一下，讲讲 einops。以前了解或用过 einops 的有多少人？好，大概三分之二。不错。对还没接触过它的人，先说说为什么要有 einops。因为维度真的很容易搞错。</p></section>
@@ -601,17 +753,18 @@ print(x.device)
 <pre><code class="language-python">x = torch.ones(2, 3, 4)
 y = rearrange(x, &quot;batch seq hidden -&gt; batch hidden seq&quot;)
 assert y.shape == (2, 4, 3)
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0214" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　轴名属于当前表达式。einops 不会永久把名字贴到张量上。两个轴碰巧一样长时，即使弄反，代码也可能照样执行。</p>
 <p class="recap"><strong>用英语复述</strong>　Give each axis a name that describes what it represents.<br />
 根据每根轴代表的实际含义给它起名。</p>
 
-<footer><a href="#p13">← 上一页</a><span>14　/　44</span><a href="#p15">下一页 →</a></footer>
+
 </article><article id="p15" data-title="einsum 中消失的轴去了哪里？">
 <div class="folio"><span>CS336　/　02　·　einops</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>15</span>einsum 中消失的轴去了哪里？</h1><p class="meta"><strong>Contraction</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1157s">▶ 19:17–20:43</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=129">原讲义 L221、242</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 对照普通矩阵乘法和命名轴的写法</span><small>L220–230</small></summary><pre><code class="language-python">def einops_einsum():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab15">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0215" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 对照普通矩阵乘法和命名轴的写法</span><small>L220–230</small></summary><pre><code class="language-python">def einops_einsum():
     text(&quot;Einsum is generalized matrix multiplication with good bookkeeping.&quot;)
 
     x = torch.ones(3, 4)  # seq1 hidden @inspect x
@@ -636,7 +789,14 @@ assert y.shape == (2, 4, 3)
 
     # Or can use `...` to represent broadcasting over any number of dimensions
     z = einsum(x, y, &quot;... seq1 hidden, ... seq2 hidden -&gt; ... seq1 seq2&quot;)  # @inspect z
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab15" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 15 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">x, w = [[1, 2], [3, 4]], [[5, 6], [7, 8]]
+def dot(a, b):
+    return sum(i*j for i, j in zip(a, b))
+print([[dot(row, col) for col in zip(*w)] for row in x])</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1157s">▶ 19:17</a></div><blockquote lang="en"><p>So basically, the way to think about einsum is a generalized matrix multiplication with good bookkeeping. So here's an example. So I have a matrix 3 by 4. I have a 4 by 3 matrix. And if I do the MatMul, this is actually pretty nice. It's pretty easy to understand.</p></blockquote><p class="zh">可以把 einsum 看成一种推广了的矩阵乘法，它把各维度之间的对应关系记得很清楚。举个例子，我有一个 3 行 4 列的矩阵，还有一个 4 行 3 列的矩阵。直接做矩阵乘法就挺好，很容易理解。</p></section>
@@ -648,17 +808,18 @@ assert y.shape == (2, 4, 3)
 <pre><code class="language-python">x, w = torch.ones(3, 4), torch.ones(4, 3)
 z = einsum(x, w, &quot;row d, d col -&gt; row col&quot;)
 assert torch.equal(z, x @ w)
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0215" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　这里使用 einops.einsum，表达式放最后，轴名可以是单词。torch.einsum 一般把表达式放最前面，常用单字母表示轴。</p>
 <p class="recap"><strong>用英语复述</strong>　A dot product multiplies matching elements and sums the products.<br />
 点积先把对应位置的元素相乘，再把乘积加起来。</p>
 
-<footer><a href="#p14">← 上一页</a><span>15　/　44</span><a href="#p16">下一页 →</a></footer>
+
 </article><article id="p16" data-title="注意力为什么要把 K 转置？">
 <div class="folio"><span>CS336　/　02　·　einops</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>16</span>注意力为什么要把 K 转置？</h1><p class="meta"><strong>Attention scores</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1243s">▶ 20:43–22:55</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=138">原讲义 L241、242</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 准备两批向量并转置相乘</span><small>L232–238</small></summary><pre><code class="language-python">    text(&quot;Let's try a more complex example...&quot;)  # @clear x y z
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab16">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0216" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 准备两批向量并转置相乘</span><small>L232–238</small></summary><pre><code class="language-python">    text(&quot;Let's try a more complex example...&quot;)  # @clear x y z
 
     x = torch.ones(2, 3, 4)  # batch seq1 hidden @inspect x
     y = torch.ones(2, 3, 4)  # batch seq2 hidden @inspect y
@@ -671,7 +832,14 @@ assert torch.equal(z, x @ w)
 
     # Or can use `...` to represent broadcasting over any number of dimensions
     z = einsum(x, y, &quot;... seq1 hidden, ... seq2 hidden -&gt; ... seq1 seq2&quot;)  # @inspect z
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab16" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 16 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">q = [[1, 2], [0, 1]]
+k = [[2, 0], [1, 1], [0, 3]]
+scores = [[sum(a*b for a, b in zip(u, v)) for v in k] for u in q]
+print(&quot;Q @ K.T =&quot;, scores)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1243s">▶ 20:43</a></div><blockquote lang="en"><p>All right. So you say this is-- come on. This is much easier than this, Right OK, let's try a more complicated example. So here's the example I showed before. Now we have a tensor. It's 2 by 3 by 4, another tensor 2 by 3 by 4. And if I were doing things the old way, basically what I'm doing is transposing these last two.</p></blockquote><p class="zh">好。你可能要说，这个——拜托，这个明明比那个简单多了，对不对？好，试一个复杂点的例子。就是之前展示过的。现在有两个张量，都是 2×3×4。按原来的方法做，我得把最后两维转置。</p></section>
@@ -686,17 +854,18 @@ assert torch.equal(z, x @ w)
 scores = einsum(q, k, &quot;... q d, ... k d -&gt; ... q k&quot;)
 assert scores.shape == (2, 3, 5)
 assert torch.allclose(scores, q @ k.transpose(-2, -1))
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0216" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　省略号代表前面任意数量的兼容维度，可以把同一条写法扩展到多头。这里只算原始分数，完整注意力还要缩放、按需遮罩、做 softmax 并乘 V。</p>
 <p class="recap"><strong>用英语复述</strong>　Each query gets one score for every key.<br />
 每个查询和每个键之间都会得到一个分数。</p>
 
-<footer><a href="#p15">← 上一页</a><span>16　/　44</span><a href="#p17">下一页 →</a></footer>
+
 </article><article id="p17" data-title="reduce 怎样把一根轴汇总掉？">
 <div class="folio"><span>CS336　/　02　·　einops</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>17</span>reduce 怎样把一根轴汇总掉？</h1><p class="meta"><strong>Reduction</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1375s">▶ 22:55–24:03</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=144">原讲义 L249</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 比较按轴编号和按轴名称求和</span><small>L248–256</small></summary><pre><code class="language-python">def einops_reduce():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab17">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0217" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 比较按轴编号和按轴名称求和</span><small>L248–256</small></summary><pre><code class="language-python">def einops_reduce():
     text(&quot;You can reduce a single tensor via some operation (e.g., sum, mean, max, min).&quot;)
     x = torch.ones(2, 3, 4)  # batch seq hidden @inspect x
 
@@ -705,7 +874,13 @@ assert torch.allclose(scores, q @ k.transpose(-2, -1))
 
     # New (einops) way
     y = reduce(x, &quot;... hidden -&gt; ...&quot;, &quot;sum&quot;)  # @inspect y
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab17" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 17 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">x = [[1, 2, 3], [4, 5, 6]]
+print(&quot;按行求和&quot;, [sum(row) for row in x])
+print(&quot;按列取平均&quot;, [sum(col)/len(col) for col in zip(*x)])</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1375s">▶ 22:55</a></div><blockquote lang="en"><p>There's a reduce. So this is a generalization of sum, mean, max, and min. So for example, if you have, let's say, this tensor and you want to sum according to dimension of dim minus 1, which means sum along the last dimension here.</p></blockquote><p class="zh">还有 reduce，它把 sum、mean、max、min 这些操作推广到同一个接口。假设有这样一个张量，你想按 dim 等于 −1 的维度求和，也就是沿最后一维求和。</p></section>
@@ -718,17 +893,18 @@ assert torch.allclose(scores, q @ k.transpose(-2, -1))
 a = reduce(x, &quot;b s d -&gt; b s&quot;, &quot;sum&quot;)
 b = reduce(x, &quot;b s d -&gt; b d&quot;, &quot;mean&quot;)
 print(a.shape, b.shape)  # (2, 3), (2, 4)
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0217" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　对补齐到同一长度的句子做平均时，要把填充位置排除掉。即便填充值是 0，把填充位置也计入分母，结果仍会偏小。</p>
 <p class="recap"><strong>用英语复述</strong>　The axes you keep determine what the output describes.<br />
 留下哪些轴，决定了输出描述的对象。</p>
 
-<footer><a href="#p16">← 上一页</a><span>17　/　44</span><a href="#p18">下一页 →</a></footer>
+
 </article><article id="p18" data-title="rearrange 怎样拆头再合并？">
 <div class="folio"><span>CS336　/　02　·　einops</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>18</span>rearrange 怎样拆头再合并？</h1><p class="meta"><strong>Multi-head layout</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1443s">▶ 24:03–27:27</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=151">原讲义 L260、261</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 建立输入和权重</span><small>L259–265</small></summary><pre><code class="language-python">def einops_rearrange():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab18">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0218" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 建立输入和权重</span><small>L259–265</small></summary><pre><code class="language-python">def einops_rearrange():
     text(&quot;Sometimes, a dimension represents two dimensions&quot;)
     text(&quot;...and you want to operate on one of them.&quot;)
 
@@ -743,7 +919,15 @@ print(a.shape, b.shape)  # (2, 3), (2, 4)
 
     # Combine `heads` and `hidden2` back together
     x = rearrange(x, &quot;... heads hidden2 -&gt; ... (heads hidden2)&quot;)  # @inspect x
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab18" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 18 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">x, heads = list(range(8)), 2
+assert len(x) % heads == 0
+d = len(x) // heads
+parts = [x[i:i+d] for i in range(0, len(x), d)]
+print(&quot;拆头&quot;, parts, &quot;合并&quot;, sum(parts, []))</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1443s">▶ 24:03</a></div><blockquote lang="en"><p>So the final thing I'll talk about is rearrange. So this is, I think, a pretty powerful tool. I think it will come up in an assignment once. So sometimes you have a dimension that actually represents two dimensions, and you want to operate on one of them. And the reason this happens is that sometimes you have a matrix and you flatten it.</p></blockquote><p class="zh">最后讲讲 rearrange。我觉得它很强大，应该会在一次作业里用到。有时一个维度其实代表两个维度，而你只想操作其中一个。这是怎么发生的？有时你会把一个矩阵压平。</p></section>
@@ -762,17 +946,18 @@ a = rearrange(x, &quot;s (h d) -&gt; s h d&quot;, h=2)
 b = einsum(a, w, &quot;s h d, d k -&gt; s h k&quot;)
 y = rearrange(b, &quot;s h k -&gt; s (h k)&quot;)
 assert y.shape == (3, 8) and (y == 4).all()
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0218" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　拆分只重排已有元素。示例里的中间矩阵乘法才会修改数值。若要每个头使用自己的权重，权重还需要一个 head 轴。</p>
 <p class="recap"><strong>用英语复述</strong>　Splitting an axis preserves the total number of elements.<br />
 拆分一根轴不会改变元素总数。</p>
 
-<footer><a href="#p17">← 上一页</a><span>18　/　44</span><a href="#p19">下一页 →</a></footer>
+
 </article><article id="p19" data-title="FLOPs 和 FLOP/s 差一个斜线">
 <div class="folio"><span>CS336　/　02　·　运算量与测速</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>19</span>FLOPs 和 FLOP/s 差一个斜线</h1><p class="meta"><strong>Work and throughput</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1647s">▶ 27:27–28:58</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=166">原讲义 L283、284</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 区分工作量与每秒速率</span><small>L277–284</small></summary><pre><code class="language-python">def tensor_operations_flops():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab19">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0219" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 区分工作量与每秒速率</span><small>L277–284</small></summary><pre><code class="language-python">def tensor_operations_flops():
     text(&quot;Having gone through all the operations, let us examine their computational cost.&quot;)
 
     text(&quot;A floating-point operation (FLOP) is a basic operation like addition (x + y) or multiplication (x y).&quot;)
@@ -783,7 +968,12 @@ assert y.shape == (3, 8) and (y == 4).all()
 </code></pre></details><details class="step" open><summary><span>02 · 用已知模型估算数量级</span><small>L286–288</small></summary><pre><code class="language-python">    text(&quot;## Intuitions&quot;)
     text(&quot;Training GPT-3 (2020) took 3.14e23 FLOPs. &quot;), article_link(&quot;https://lambdalabs.com/blog/demystifying-gpt-3&quot;)
     text(&quot;Training GPT-4 (2023) is speculated to take 2e25 FLOPs. &quot;), article_link(&quot;https://patmcguinness.substack.com/p/gpt-4-details-revealed&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab19" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 19 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">work, speed = 6e15, 300e12
+print(work, &quot;FLOPs ÷&quot;, speed, &quot;FLOP/s =&quot;, work / speed, &quot;秒&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1647s">▶ 27:27</a></div><blockquote lang="en"><p>So now let's go return back to the resource accounting question. So I have tensors. We've talked about how they take memory. So how much compute do they take? So the thing we're going to use to measure computation cost is the number of FLOPs. A FLOP is a floating-point operation. And we're going to assume it's a basic operation like addition or multiplication.</p></blockquote><p class="zh">现在回到资源核算。我有一些张量，已经讨论过它们占多少内存，那么它们要花多少计算量呢？我们用 FLOPs 的数量衡量计算成本。一个 FLOP 就是一次浮点运算，这里假定是加法、乘法这样的基本运算。</p></section>
@@ -796,17 +986,28 @@ assert y.shape == (3, 8) and (y == 4).all()
 <p class="recap"><strong>用英语复述</strong>　Work divided by throughput gives elapsed time.<br />
 工作量除以吞吐率就是耗时。</p>
 
-<footer><a href="#p18">← 上一页</a><span>19　/　44</span><a href="#p20">下一页 →</a></footer>
+
 </article><article id="p20" data-title="H100 的峰值为什么要除以 2？">
 <div class="folio"><span>CS336　/　02　·　运算量与测速</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>20</span>H100 的峰值为什么要除以 2？</h1><p class="meta"><strong>Dense peak</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1738s">▶ 28:58–30:50</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=171">原讲义 L290</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 用稠密峰值计算多卡预算</span><small>L290–294</small></summary><pre><code class="language-python">    text(&quot;H100 has a peak performance of 1979 teraFLOP/s with sparsity, 50% without &quot;), link(title=&quot;spec&quot;, url=&quot;https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab20">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0220" rel="noopener" target="_blank" title="打开本节课堂计算版">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 用稠密峰值计算多卡预算</span><small>L290–294</small></summary><pre><code class="language-python">    text(&quot;H100 has a peak performance of 1979 teraFLOP/s with sparsity, 50% without &quot;), link(title=&quot;spec&quot;, url=&quot;https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet&quot;)
     h100_flop_per_sec = 1979e12 / 2
 
     text(&quot;8 H100s for 2 weeks:&quot;)
     total_flops = 8 * (60 * 60 * 24 * 7) * h100_flop_per_sec  # @inspect total_flops
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab20" hidden>
+<div class="controls"><select aria-label="选择运行内容"><option>配套练习</option><option data-code="# 课堂 L291–294
+h100_flop_per_sec = 1979e12 / 2
+
+total_flops = 8 * (60 * 60 * 24 * 7) * h100_flop_per_sec  # @inspect total_flops
+print(&quot;total_flops =&quot;, total_flops)">课堂计算版</option></select><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 20 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">h100_flop_per_sec = 1979e12 / 2
+total_flops = 8 * (60 * 60 * 24 * 7) * h100_flop_per_sec
+print(&quot;8 张卡一周的稠密理论上限&quot;, total_flops, &quot;FLOPs&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1738s">▶ 28:58</a></div><blockquote lang="en"><p>So just to give you an order of magnitude. So the number of FLOPs when I talk about 1e22 or 23 or 25, these are referring implicitly to the amount of compute or the scale of some of these models. And so if you look at H100s-- if you look at this glossy spec sheet-- actually it's not on this page.</p></blockquote><p class="zh">给你们一个数量级的概念。我提到 10²²、10²³ 或 10²⁵ FLOPs 的时候，实际上是在说某些模型花了多少计算量、规模有多大。看一下 H100，翻到这张印得很漂亮的规格表——哎，这页上没有。</p></section>
@@ -819,12 +1020,13 @@ assert y.shape == (3, 8) and (y == 4).all()
 <p class="recap"><strong>用英语复述</strong>　Match the advertised peak to the precision and sparsity of your workload.<br />
 选择与当前精度和稀疏条件相符的标称峰值。</p>
 
-<footer><a href="#p19">← 上一页</a><span>20　/　44</span><a href="#p21">下一页 →</a></footer>
+
 </article><article id="p21" data-title="矩阵乘法的 2BDK 从哪来？">
 <div class="folio"><span>CS336　/　02　·　运算量与测速</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>21</span>矩阵乘法的 2BDK 从哪来？</h1><p class="meta"><strong>Matrix multiplication</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1850s">▶ 30:50–33:00</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=187">原讲义 L314</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 根据设备确定矩阵大小</span><small>L296–309</small></summary><pre><code class="language-python">    text(&quot;## Linear model&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab21">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0221" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 根据设备确定矩阵大小</span><small>L296–309</small></summary><pre><code class="language-python">    text(&quot;## Linear model&quot;)
     text(&quot;As motivation, suppose you have a linear model.&quot;)
     text(&quot;- We have n points&quot;)
     text(&quot;- Each point is d-dimsional&quot;)
@@ -843,7 +1045,13 @@ assert y.shape == (3, 8) and (y == 4).all()
     y = x @ w
     text(&quot;We have one multiplication (x[i][j] * w[j][k]) and one addition per (i, j, k) triple.&quot;)
     actual_num_flops = 2 * B * D * K  # @inspect actual_num_flops
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab21" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 21 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">B, D, K = 1024, 256, 64
+print(&quot;精确乘加次数&quot;, B * K * (2 * D - 1))
+print(&quot;近似 FLOPs&quot;, 2 * B * D * K)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1850s">▶ 30:50</a></div><blockquote lang="en"><p>So now let's do something more mechanical. So suppose you have a linear model. It turns out that a lot of this calculus of counting FLOPs is actually going to be at the core it's like linear MatMuls. So this is actually not without too much loss of generality. So you have n points.</p></blockquote><p class="zh">现在做点更具体的。假设有一个线性模型。统计 FLOPs 的许多计算，核心其实就是线性层里的矩阵乘法，所以从这里入手也很有代表性。你有 n 个点。</p></section>
@@ -857,12 +1065,13 @@ assert y.shape == (3, 8) and (y == 4).all()
 <p class="recap"><strong>用英语复述</strong>　Each output entry is a dot product of one row and one column.<br />
 输出的每一个元素都来自一行与一列的点积。</p>
 
-<footer><a href="#p20">← 上一页</a><span>21　/　44</span><a href="#p22">下一页 →</a></footer>
+
 </article><article id="p22" data-title="前向传播为什么约为 2NT？">
 <div class="folio"><span>CS336　/　02　·　运算量与测速</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>22</span>前向传播为什么约为 2NT？</h1><p class="meta"><strong>Forward pass</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1980s">▶ 33:00–35:12</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=196">原讲义 L325、326</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 从矩阵形状算出 2BDK</span><small>L296–315</small></summary><pre><code class="language-python">    text(&quot;## Linear model&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab22">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0222" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 从矩阵形状算出 2BDK</span><small>L296–315</small></summary><pre><code class="language-python">    text(&quot;## Linear model&quot;)
     text(&quot;As motivation, suppose you have a linear model.&quot;)
     text(&quot;- We have n points&quot;)
     text(&quot;- Each point is d-dimsional&quot;)
@@ -892,7 +1101,13 @@ assert y.shape == (3, 8) and (y == 4).all()
     text(&quot;- (D K) is the number of parameters&quot;)
     text(&quot;- FLOPs for forward pass is 2 (# tokens) (# parameters)&quot;)
     text(&quot;It turns out this generalizes to Transformers (to a first-order approximation).&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab22" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 22 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">D, K, T = 256, 64, 1024
+N = D * K
+print(&quot;参数量&quot;, N, &quot;前向计算量&quot;, 2 * N * T, &quot;FLOPs&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1980s">▶ 33:00</a></div><blockquote lang="en"><p>Just from interest, there are some other algorithms for doing matrix multiplication. Is this only for just doing it normally? So the question is that there are other algorithms of doing matrix multiplication. You mean like sub cubic algorithms? Yes. So in general, that's-- the optimization, the algorithms that people are going to explore for multiple matrix multiplications are going to be much more about how you co-design with the systems, rather than these more asymptotic algorithms.</p></blockquote><p class="zh">纯粹出于好奇，矩阵乘法还有其他算法，这个估计是否只适用于普通算法？你是说那些复杂度低于三次方的算法吗？对。一般来说，人们实际探索的矩阵乘法优化，更多集中在如何让算法与计算系统协同设计，较少关注这类渐近复杂度上的改进。</p></section>
@@ -907,12 +1122,13 @@ assert y.shape == (3, 8) and (y == 4).all()
 <p class="recap"><strong>用英语复述</strong>　A dense weight is typically used once per token in a linear layer.<br />
 在线性层中，每个 token 通常会用到各个稠密权重一次。</p>
 
-<footer><a href="#p21">← 上一页</a><span>22　/　44</span><a href="#p23">下一页 →</a></footer>
+
 </article><article id="p23" data-title="GPU 计时为什么要等待同步？">
 <div class="folio"><span>CS336　/　02　·　运算量与测速</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>23</span>GPU 计时为什么要等待同步？</h1><p class="meta"><strong>GPU timing</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2112s">▶ 35:12–37:07</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=198">原讲义 L328、329</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 从计时结果计算吞吐率</span><small>L328–331</small></summary><pre><code class="language-python">    text(&quot;How do our FLOPs calculations translate to wall-clock time (seconds)?&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab23">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0223" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 从计时结果计算吞吐率</span><small>L328–331</small></summary><pre><code class="language-python">    text(&quot;How do our FLOPs calculations translate to wall-clock time (seconds)?&quot;)
     text(&quot;Let us time it!&quot;)
     actual_time = time_matmul(x, w)  # @inspect actual_time
     actual_flop_per_sec = actual_num_flops / actual_time  # @inspect actual_flop_per_sec
@@ -936,7 +1152,19 @@ assert y.shape == (3, 8) and (y == 4).all()
     total_time = timeit.timeit(run, number=num_trials)
 
     return total_time / num_trials
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab23" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 23 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000"># 用 CPU 演示预热和重复计时。CUDA 同步实验见 Colab。
+from time import perf_counter
+def work():
+    return sum(i*i for i in range(10000))
+work()
+start = perf_counter()
+for _ in range(50):
+    work()
+print(&quot;平均用时&quot;, round((perf_counter() - start) / 50 * 1000, 3), &quot;ms&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2112s">▶ 35:12</a></div><blockquote lang="en"><p>So now the question is, how long does it actually take on hardware? So one way to find out is you just time it. So in this class, I think in the few lectures, we're going to talk more about benchmarking. But here's a little preview. So in general, when you time especially on GPU, you have to call cuda synchronize to make sure that-- because the GPU is running asynchronously, you want to make sure that you have this synchronization point.</p></blockquote><p class="zh">现在的问题是，放到实际硬件上需要多久？一种办法就是计时。再过几讲我们会更深入地谈基准测试，先预览一下。一般计时，尤其是在 GPU 上计时时，要调用 CUDA 的 synchronize。因为 GPU 异步工作，你得确保这里有个同步点。</p></section>
@@ -957,17 +1185,18 @@ if torch.cuda.is_available():
         y = a @ a
     torch.cuda.synchronize()
     print((time.perf_counter() - start) / 50, &quot;s&quot;)
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0223" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　用于测速的输入应提前准备好。如果把随机初始化和 CPU 到 GPU 的传输也算进去，测到的就不再是单独的矩阵乘法时间。</p>
 <p class="recap"><strong>用英语复述</strong>　Wait for queued work to finish before stopping the timer.<br />
 停止计时前，要等排队的任务真正完成。</p>
 
-<footer><a href="#p22">← 上一页</a><span>23　/　44</span><a href="#p24">下一页 →</a></footer>
+
 </article><article id="p24" data-title="MFU 和任务管理器里的 GPU 利用率一样吗？">
 <div class="folio"><span>CS336　/　02　·　运算量与测速</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>24</span>MFU 和任务管理器里的 GPU 利用率一样吗？</h1><p class="meta"><strong>Model FLOPs utilization</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2227s">▶ 37:07–40:28</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=234">原讲义 L340、342</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 定时、查峰值并计算 MFU</span><small>L328–347</small></summary><pre><code class="language-python">    text(&quot;How do our FLOPs calculations translate to wall-clock time (seconds)?&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab24">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0224" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 定时、查峰值并计算 MFU</span><small>L328–347</small></summary><pre><code class="language-python">    text(&quot;How do our FLOPs calculations translate to wall-clock time (seconds)?&quot;)
     text(&quot;Let us time it!&quot;)
     actual_time = time_matmul(x, w)  # @inspect actual_time
     actual_flop_per_sec = actual_num_flops / actual_time  # @inspect actual_flop_per_sec
@@ -1017,7 +1246,13 @@ if torch.cuda.is_available():
         if dtype in (torch.bfloat16, torch.float16):
             return 4.5e15 / 2  # 4.5e15 is for sparse, dense is half of that
         raise ValueError(f&quot;Unknown dtype: {dtype}&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab24" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 24 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000"># 示例值，改成自己的吞吐量和对应精度的理论峰值
+actual, peak = 320e12, 989.5e12
+print(f&quot;MFU = {actual / peak:.2%}&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2227s">▶ 37:07</a></div><blockquote lang="en"><p>OK. Oops, sorry. And the way to directly think about the discrepancy is something called Model FLOPs Utilization, or MFU. And the definition of MFU is the actual FLOPs per second divided by the promise of FLOPs per second. And here this is ignoring the communication and other overhead.</p></blockquote><p class="zh">好。哦，抱歉。直接刻画这种差距的量叫模型浮点运算利用率，简称 MFU。定义就是实际每秒完成的浮点运算数，除以标称每秒的浮点运算数。这里先不把通信和其他额外工作算进模型运算量。</p></section>
@@ -1034,12 +1269,13 @@ if torch.cuda.is_available():
 <p class="recap"><strong>用英语复述</strong>　A busy GPU may still deliver low model throughput.<br />
 即便 GPU 很忙，模型的有效吞吐率也可能很低。</p>
 
-<footer><a href="#p23">← 上一页</a><span>24　/　44</span><a href="#p25">下一页 →</a></footer>
+
 </article><article id="p25" data-title="显存容量够，为什么还会慢？">
 <div class="folio"><span>CS336　/　02　·　算力与带宽</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>25</span>显存容量够，为什么还会慢？</h1><p class="meta"><strong>Memory bandwidth</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2428s">▶ 40:28–42:27</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=251">原讲义 L438、439</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 核对计算与访存的两个上限</span><small>L428–441</small></summary><pre><code class="language-python">def arithmetic_intensity():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab25">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0225" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 核对计算与访存的两个上限</span><small>L428–441</small></summary><pre><code class="language-python">def arithmetic_intensity():
     image(&quot;images/compute-memory.png&quot;, width=300)
     text(&quot;How to compute a thing:&quot;)
     text(&quot;1. Send inputs from memory to accelerator&quot;)
@@ -1061,7 +1297,12 @@ if torch.cuda.is_available():
 
     # Let's visualize it
     roofline_plots()
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab25" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 25 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">peak, bandwidth = 989.5e12, 3.35e12
+print(&quot;计算与带宽的分界点&quot;, round(peak / bandwidth, 2), &quot;FLOPs/字节&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2428s">▶ 40:28</a></div><blockquote lang="en"><p>So to go back to the question of why is MFU 0.5. And to understand that, I'm going to have to introduce this idea of arithmetic intensity. And the reason is that, well, it's not just doing a bunch of MatMuls and then you're done and looking at how long the MatMuls take.</p></blockquote><p class="zh">回到刚才的问题，为什么 MFU 是 0.5？要理解这件事，我得引入算术强度这个概念。原因是我们不能只做一堆矩阵乘法，看一看矩阵乘法用时就算完了。</p></section>
@@ -1076,12 +1317,13 @@ if torch.cuda.is_available():
 <p class="recap"><strong>用英语复述</strong>　Count bytes transferred as well as bytes stored.<br />
 既要算存放了多少字节，也要算传输了多少字节。</p>
 
-<footer><a href="#p24">← 上一页</a><span>25　/　44</span><a href="#p26">下一页 →</a></footer>
+
 </article><article id="p26" data-title="ReLU 只做一次比较，为什么还要等？">
 <div class="folio"><span>CS336　/　02　·　算力与带宽</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>26</span>ReLU 只做一次比较，为什么还要等？</h1><p class="meta"><strong>ReLU</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2547s">▶ 42:27–45:53</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=267">原讲义 L468、469</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 计算 ReLU 的读写量与操作数</span><small>L453–459</small></summary><pre><code class="language-python">def arithmetic_intensity_relu():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab26">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0226" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 计算 ReLU 的读写量与操作数</span><small>L453–459</small></summary><pre><code class="language-python">def arithmetic_intensity_relu():
     n = 1024 * 1024
     x = torch.ones(n, dtype=torch.bfloat16, device=cuda_if_available())
     y = torch.relu(x)
@@ -1099,7 +1341,14 @@ if torch.cuda.is_available():
     text(&quot;- Compute-bound: computation time &gt; communication time&quot;)
 
     text(&quot;In this case, ReLU is memory-bound.&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab26" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 26 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">n = 1024 * 1024
+communication_time = (2*n + 2*n) / 3.35e12
+computation_time = n / 989.5e12
+print(&quot;完全重叠时的理论下限&quot;, max(communication_time, computation_time)*1e6, &quot;微秒&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2547s">▶ 42:27</a></div><blockquote lang="en"><p>OK. So I'm going to talk through some operations, and I'm going to basically compute how long things are going to take and introduce this idea of arithmetic intensity. OK, so suppose I have a million dimensional vector of bf16. And I'm going to just compute a ReLU on this.</p></blockquote><p class="zh">好，我来逐一讲几个运算，估算它们要花多长时间，同时引入算术强度。假设有一个一百万维的 BF16 向量，我只对它做一次 ReLU。</p></section>
@@ -1116,12 +1365,13 @@ if torch.cuda.is_available():
 <p class="recap"><strong>用英语复述</strong>　Count both the input read and the output write.<br />
 别漏算输入读取和输出写回中的任何一项。</p>
 
-<footer><a href="#p25">← 上一页</a><span>26　/　44</span><a href="#p27">下一页 →</a></footer>
+
 </article><article id="p27" data-title="怎么一眼判断算力瓶颈和带宽瓶颈？">
 <div class="folio"><span>CS336　/　02　·　算力与带宽</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>27</span>怎么一眼判断算力瓶颈和带宽瓶颈？</h1><p class="meta"><strong>Arithmetic intensity</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2753s">▶ 45:53–48:23</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=271">原讲义 L474、477</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 回顾 ReLU 的流量和计算开销</span><small>L453–471</small></summary><pre><code class="language-python">def arithmetic_intensity_relu():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab27">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0227" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 回顾 ReLU 的流量和计算开销</span><small>L453–471</small></summary><pre><code class="language-python">def arithmetic_intensity_relu():
     n = 1024 * 1024
     x = torch.ones(n, dtype=torch.bfloat16, device=cuda_if_available())
     y = torch.relu(x)
@@ -1154,7 +1404,13 @@ if torch.cuda.is_available():
     assert arithmetic_intensity &lt; h100_accelerator_intensity
 
     text(&quot;In general, we'll find ourselves memory bound, so higher arithmetic intensity is good!&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab27" hidden>
+<div class="controls"><b>Python · 跟练示例</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 27 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">threshold = 989.5e12 / 3.35e12
+for intensity in (0.25, 5, 1024/3):
+    print(&quot;偏带宽&quot; if intensity &lt; threshold else &quot;偏算力&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2753s">▶ 45:53</a></div><blockquote lang="en"><p>So here's another way to see it. And this is where I'm going to define the intensity. So what is the intensity of an accelerator is essentially how much work can the accelerator do per byte transferred. And for any given accelerator based on the spec sheet, you basically have the FLOPs per second divided by the bytes per second.</p></blockquote><p class="zh">换个角度看，现在我要定义强度。加速器的强度，本质上是每传送一字节，硬件能做多少工作。对任何给定的加速器，查一下规格表，用每秒浮点运算次数除以每秒传输的字节数。</p></section>
@@ -1169,17 +1425,18 @@ if torch.cuda.is_available():
 <pre><code class="language-python">threshold = 989.5e12 / 3.35e12
 for intensity in (0.25, 5, 1024/3):
     print(&quot;偏带宽&quot; if intensity &lt; threshold else &quot;偏算力&quot;)
-</code></pre>
+</code></pre><div class="practice"><button class="try" data-practice="lab27">编辑并运行 ↑</button></div>
 <p><strong>留意</strong>　第 478 行注释写了约 1/2，计入读和写后应为 1/4。老师在 46:59 作了更正。</p>
 <p class="recap"><strong>用英语复述</strong>　Compare work per byte against the hardware threshold.<br />
 用每字节的工作量与硬件分界值比较。</p>
 
-<footer><a href="#p26">← 上一页</a><span>27　/　44</span><a href="#p28">下一页 →</a></footer>
+
 </article><article id="p28" data-title="GELU 算得更多，耗时也会成倍增加吗？">
 <div class="folio"><span>CS336　/　02　·　算力与带宽</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>28</span>GELU 算得更多，耗时也会成倍增加吗？</h1><p class="meta"><strong>GELU</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2903s">▶ 48:23–49:46</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=291">原讲义 L502、503</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 估计 GELU 的每字节计算量</span><small>L489–497</small></summary><pre><code class="language-python">def arithmetic_intensity_gelu():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab28">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0228" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 估计 GELU 的每字节计算量</span><small>L489–497</small></summary><pre><code class="language-python">def arithmetic_intensity_gelu():
     n = 1024
     x = torch.ones(n, dtype=torch.bfloat16, device=cuda_if_available())
     y = F.gelu(x)  # GELU(x) = 0.5 x (1 + tanh(sqrt(2/pi) (x + 0.044715 x^3)))
@@ -1194,7 +1451,13 @@ for intensity in (0.25, 5, 1024/3):
     text(&quot;Note that GeLU does more work than ReLU per byte moved, so it has higher arithmetic intensity.&quot;)
     text(&quot;But still memory-bound!&quot;)
     text(&quot;In other words, ReLU is not faster than GeLU (when doing things in an isolated way).&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab28" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 28 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">n = 1024
+for name, flops in [(&quot;ReLU&quot;, n), (&quot;GELU&quot;, 20*n)]:
+    print(name, flops / (4*n), &quot;FLOPs/字节&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2903s">▶ 48:23</a></div><blockquote lang="en"><p>So the GELU is another activation. It looks like this, some formula that is more-- doesn't have zeros. And if you do this calculation, the number of bytes are moved back and forth is still 2n plus 2n. And the FLOPs here it's about 20 FLOPs per elementwise scalar operation, so it's 20n.</p></blockquote><p class="zh">GELU 是另一个激活函数，长这样，公式更复杂一些，没有那一段全为零的部分。算一下，来回搬的字节数仍是 2n 加 2n。这里每个标量大约做 20 次浮点运算，合起来就是 20n。</p></section>
@@ -1206,12 +1469,13 @@ for intensity in (0.25, 5, 1024/3):
 <p class="recap"><strong>用英语复述</strong>　Extra arithmetic may have little effect when memory traffic dominates.<br />
 数据搬运主导耗时时，多做一些运算可能影响很小。</p>
 
-<footer><a href="#p27">← 上一页</a><span>28　/　44</span><a href="#p29">下一页 →</a></footer>
+
 </article><article id="p29" data-title="点积和矩阵乘向量慢在哪里？">
 <div class="folio"><span>CS336　/　02　·　算力与带宽</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>29</span>点积和矩阵乘向量慢在哪里？</h1><p class="meta"><strong>Dot product and GEMV</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2986s">▶ 49:46–51:21</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=303">原讲义 L516、520、532、536</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 统计两个向量做点积的开销</span><small>L507–520</small></summary><pre><code class="language-python">def arithmetic_intensity_dot_product():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab29">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0229" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 统计两个向量做点积的开销</span><small>L507–520</small></summary><pre><code class="language-python">def arithmetic_intensity_dot_product():
     n = 1024
     x = torch.ones(n, dtype=torch.bfloat16, device=cuda_if_available())
     w = torch.ones(n, dtype=torch.bfloat16, device=cuda_if_available())
@@ -1239,7 +1503,13 @@ for intensity in (0.25, 5, 1024/3):
     h100_accelerator_intensity = h100_flop_per_sec / h100_bytes_per_sec  # @inspect h100_accelerator_intensity
     assert arithmetic_intensity &lt; h100_accelerator_intensity
     text(&quot;Memory-bound!&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab29" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 29 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">n = 1024
+print(&quot;点积&quot;, (2*n-1) / (4*n+2), &quot;FLOPs/字节&quot;)
+print(&quot;矩阵乘向量&quot;, n*(2*n-1) / (2*n*n+4*n), &quot;FLOPs/字节&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2986s">▶ 49:46</a></div><blockquote lang="en"><p>OK, so now let's look at some linear operations, so dot product. So dot product, you have a vector x. You have a vector w, size n, and you take the dot product. So how many bytes are moved? So you read x, which is 2n; read w, which is 2n; and then you write y, which is a scalar, which is 2. And the number of FLOPs is you do the n multiplications and n minus 1 additions.</p></blockquote><p class="zh">好，接下来看几个线性运算。先看点积。有一个向量 x，另一个向量 w，长度都是 n，取它们的点积。搬多少字节？读 x 需要 2n，读 w 需要 2n，写出 y 是一个标量，只要 2 字节。浮点运算有 n 次乘法和 n−1 次加法。</p></section>
@@ -1252,12 +1522,13 @@ for intensity in (0.25, 5, 1024/3):
 <p class="recap"><strong>用英语复述</strong>　A single vector offers little opportunity to reuse matrix weights.<br />
 只处理一个向量时，矩阵中的权重很少能重复利用。</p>
 
-<footer><a href="#p28">← 上一页</a><span>29　/　44</span><a href="#p30">下一页 →</a></footer>
+
 </article><article id="p30" data-title="矩阵乘矩阵为什么更能用足 GPU？">
 <div class="folio"><span>CS336　/　02　·　算力与带宽</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>30</span>矩阵乘矩阵为什么更能用足 GPU？</h1><p class="meta"><strong>Data reuse</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3081s">▶ 51:21–52:19</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=332">原讲义 L551、553</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 对两个方阵计算算术强度</span><small>L538–547</small></summary><pre><code class="language-python">def arithmetic_intensity_matmul():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab30">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0230" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 对两个方阵计算算术强度</span><small>L538–547</small></summary><pre><code class="language-python">def arithmetic_intensity_matmul():
     n = 1024
     x = torch.ones(n, n, dtype=torch.bfloat16, device=cuda_if_available())
     w = torch.ones(n, n, dtype=torch.bfloat16, device=cuda_if_available())
@@ -1272,7 +1543,14 @@ for intensity in (0.25, 5, 1024/3):
     text(&quot;Finally, compute-bound!&quot;)
 
     text(&quot;As long as we have large matrices, we're compute-bound (saturating the accelerator).&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab30" hidden>
+<div class="controls"><b>Python · 跟练示例</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 30 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">for n in (256, 512, 1024, 2048):
+    flops = 2 * n**3
+    traffic = 3 * n**2 * 2
+    print(n, round(flops / traffic, 1))</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3081s">▶ 51:21</a></div><blockquote lang="en"><p>OK. So now let's talk about matrix multiplication. So this is where things get interesting. So I have an n by m matrix, another m by n matrix. And I multiply them. And the number of bytes that were moved was 2n squared plus 2n squared. And then I have to write 2n squared bytes back to y.</p></blockquote><p class="zh">好，现在讲矩阵乘法，事情开始有意思了。一个 n×m 的矩阵，另一个 m×n 的矩阵，两者相乘。这里读入的数据量是 2n² 加 2n²，然后还要往 y 写回 2n² 字节。</p></section>
@@ -1286,17 +1564,18 @@ for intensity in (0.25, 5, 1024/3):
     flops = 2 * n**3
     traffic = 3 * n**2 * 2
     print(n, round(flops / traffic, 1))
-</code></pre>
+</code></pre><div class="practice"><button class="try" data-practice="lab30">编辑并运行 ↑</button></div>
 <p><strong>留意</strong>　这是理想数据复用下的模型。缓存容量、分块方式、矩阵形状和硬件指令都会影响实际表现。超过分界值并不保证一定跑满。</p>
 <p class="recap"><strong>用英语复述</strong>　Large matrix products can reuse values across many output entries.<br />
 大型矩阵乘法可以在多个输出元素之间重复利用输入值。</p>
 
-<footer><a href="#p29">← 上一页</a><span>30　/　44</span><a href="#p31">下一页 →</a></footer>
+
 </article><article id="p31" data-title="为什么训练和逐字生成的速度不同？">
 <div class="folio"><span>CS336　/　02　·　算力与带宽</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>31</span>为什么训练和逐字生成的速度不同？</h1><p class="meta"><strong>Prefill and decode</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3139s">▶ 52:19–55:49</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=334">原讲义 L554、555</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 单个向量乘权重矩阵</span><small>L523–536</small></summary><pre><code class="language-python">def arithmetic_intensity_matrix_vector_product():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab31">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0231" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 单个向量乘权重矩阵</span><small>L523–536</small></summary><pre><code class="language-python">def arithmetic_intensity_matrix_vector_product():
     n = 1024
     x = torch.ones(n, dtype=torch.bfloat16, device=cuda_if_available())
     w = torch.ones(n, n, dtype=torch.bfloat16, device=cuda_if_available())
@@ -1330,7 +1609,15 @@ for intensity in (0.25, 5, 1024/3):
     text(&quot;Matrix-vector product is what happens during inference, which is why inference is memory-bound.&quot;)
 
     text(&quot;Note: arithmetic/accelerator intensity depends on the precision (bf16 versus fp32)&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab31" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 31 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">n = 1024
+for batch in [1, 16, 256, 1024]:
+    flops = batch * n * (2*n - 1)
+    traffic = 2 * (n*n + 2*batch*n)
+    print(&quot;批量&quot;, batch, &quot;计算强度&quot;, round(flops / traffic, 2))</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3139s">▶ 52:19</a></div><blockquote lang="en"><p>So in general, this is why when you hear people talk about, oh, we need to make large batch sizes or have large matrices, it's exactly this. If you're under the accelerator intensity, making things smaller doesn't actually speed things up. It's all the same. Whereas if you get to a point where you're over this, then you're actually saturating your GPUs.</p></blockquote><p class="zh">所以你经常听人说，需要更大的批次或者更大的矩阵，就是这个原因。如果还没到硬件强度的分界线，缩减计算不一定会加速，时间可能还是一样。跨过这条线，才有机会把 GPU 真正用满。</p></section>
@@ -1348,12 +1635,13 @@ for intensity in (0.25, 5, 1024/3):
 <p class="recap"><strong>用英语复述</strong>　Batching lets several requests share a read of the same weights.<br />
 批处理能让多条请求共用一次权重读取。</p>
 
-<footer><a href="#p30">← 上一页</a><span>31　/　44</span><a href="#p32">下一页 →</a></footer>
+
 </article><article id="p32" data-title="Roofline 图应该从哪儿读？">
 <div class="folio"><span>CS336　/　02　·　算力与带宽</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>32</span>Roofline 图应该从哪儿读？</h1><p class="meta"><strong>Roofline model</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3349s">▶ 55:49–57:05</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=340">原讲义 L561、565</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 对照图中的横轴、曲线和折点</span><small>L560–567</small></summary><pre><code class="language-python">def roofline_plots():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab32">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0232" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 对照图中的横轴、曲线和折点</span><small>L560–567</small></summary><pre><code class="language-python">def roofline_plots():
     text(&quot;We can visualize the relationship between arithmetic intensity and performance using roofline plots.&quot;)
     image(&quot;https://jax-ml.github.io/scaling-book/assets/img/roofline-improved-1400.webp&quot;, width=600)
     text(&quot;- Each slice on the x-axis is a particular computation (with some arithmetic intensity)&quot;)
@@ -1361,7 +1649,14 @@ for intensity in (0.25, 5, 1024/3):
     text(&quot;- Kink is the accelerator intensity (transition from memory-bound to compute-bound)&quot;)
 
     link(&quot;https://jax-ml.github.io/scaling-book/roofline/&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab32" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 32 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">peak, bandwidth = 989.5e12, 3.35e12
+for intensity in (1, 10, 100, 300, 1000):
+    limit = min(peak, bandwidth * intensity)
+    print(intensity, &quot;FLOPs/字节 →&quot;, round(limit/1e12, 2), &quot;TFLOP/s&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3349s">▶ 55:49</a></div><blockquote lang="en"><p>OK, so let's visualize the relationship between arithmetic intensity and performance. So this plot basically plots the arithmetic intensity on the x-axis. So every slice here corresponds to a particular, let's say, algorithm. And then we have these lines here. And each of these lines corresponds to, let's say, a particular accelerator.</p></blockquote><p class="zh">好，用图看一下算术强度和性能的关系。图的横轴是算术强度，这里的每个横坐标都可以对应某个特定算法。还有这些线，每条线对应一种特定的加速器。</p></section>
@@ -1374,12 +1669,13 @@ for intensity in (0.25, 5, 1024/3):
 <p class="recap"><strong>用英语复述</strong>　The lower of the two ceilings sets the performance bound.<br />
 两个性能上限中较低的那个决定最终上限。</p>
 
-<footer><a href="#p31">← 上一页</a><span>32　/　44</span><a href="#p33">下一页 →</a></footer>
+
 </article><article id="p33" data-title="把单个矩阵乘法堆成网络">
 <div class="folio"><span>CS336　/　02　·　梯度与优化器</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>33</span>把单个矩阵乘法堆成网络</h1><p class="meta"><strong>Network depth</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3425s">▶ 57:05–59:10</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=351">原讲义 L572</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 构造网络、核对参数量并执行前向</span><small>L570–585</small></summary><pre><code class="language-python">def deep_linear_network():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab33">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0233" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 构造网络、核对参数量并执行前向</span><small>L570–585</small></summary><pre><code class="language-python">def deep_linear_network():
     image(&quot;images/deep-network.png&quot;, width=700)
     text(&quot;Consider a deep network with L layers and D-dimensional inputs, activations, and outputs.&quot;)
 
@@ -1418,7 +1714,12 @@ for intensity in (0.25, 5, 1024/3):
         return x
 </code></pre></details><details class="step" open><summary><span>04 · 统计模型参数</span><small>L876–877</small></summary><pre><code class="language-python">def get_num_parameters(model: nn.Module) -&gt; int:
     return sum(param.numel() for param in model.parameters())
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab33" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 33 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">D, L = 8, 3
+print(&quot;无偏置的方阵网络&quot;, D * D * L, &quot;个参数&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3425s">▶ 57:05</a></div><blockquote lang="en"><p>So let's go on here. OK. So now I'm going to go back and talk about memory and compute for the operations that we need in training. So far we've done tensor operations, basically MatMuls. And we saw basically how much memory it took and how much compute it took and the interaction between them.</p></blockquote><p class="zh">接着讲。好，我现在要回过头，讨论训练所需的那些操作各自要多少内存和计算量。到目前为止我们做的是张量运算，主要是矩阵乘法。我们看过它需要多少内存、做多少计算，以及二者之间的关系。</p></section>
@@ -1435,17 +1736,18 @@ net = nn.Sequential(*[
     for _ in range(3)
 ])
 assert sum(p.numel() for p in net.parameters()) == 192
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0233" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　PyTorch 中把多个模块放进 nn.ModuleList，框架才能通过父模型找到它们的参数。只放进普通 Python 列表，可能导致优化器遗漏这些层。</p>
 <p class="recap"><strong>用英语复述</strong>　Adding layers increases the number of weights in this network.<br />
 这个网络的层数增加时，权重数量也会增加。</p>
 
-<footer><a href="#p32">← 上一页</a><span>33　/　44</span><a href="#p34">下一页 →</a></footer>
+
 </article><article id="p34" data-title="调用 backward 后，梯度怎么来的？">
 <div class="folio"><span>CS336　/　02　·　梯度与优化器</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>34</span>调用 backward 后，梯度怎么来的？</h1><p class="meta"><strong>Autograd</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3550s">▶ 59:10–60:08</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=396">原讲义 L357、363</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 建立输入和权重，计算预测与损失</span><small>L350–361</small></summary><pre><code class="language-python">def gradients_basics():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab34">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0234" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 建立输入和权重，计算预测与损失</span><small>L350–361</small></summary><pre><code class="language-python">def gradients_basics():
     text(&quot;So far, we've constructed tensors (which correspond to either parameters or data) and passed them through operations (forward).&quot;)
     text(&quot;Now, we're going to compute the gradient (backward).&quot;)
 
@@ -1463,7 +1765,14 @@ assert sum(p.numel() for p in net.parameters()) == 192
     assert pred_y.grad is None
     assert x.grad is None
     assert torch.equal(w.grad, torch.tensor([1, 2, 3]))  # @inspect w.grad
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab34" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 34 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">x, w = [1, 2, 3], [1, 1, 1]
+error = sum(a*b for a, b in zip(x, w)) - 5
+print(&quot;损失&quot;, 0.5 * error**2)
+print(&quot;手算梯度&quot;, [error*a for a in x])</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3550s">▶ 59:10</a></div><blockquote lang="en"><p>So now let's talk about gradients. So let's use actually even simpler example. So this is just a simple linear model regression. So we have a vector 1, 2, 3, a weight vector 1, 1, 1.</p></blockquote><p class="zh">现在来讲梯度。换一个更简单的例子。这就是简单的线性回归模型。我们有个向量 (1, 2, 3)，还有个权重向量 (1, 1, 1)。</p></section>
@@ -1476,17 +1785,18 @@ w = torch.ones(3, requires_grad=True)
 loss = 0.5 * (x @ w - 5)**2
 loss.backward()
 print(w.grad)  # tensor([1., 2., 3.])
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0234" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　再乘上预测对各个权重的导数，也就是对应输入值，就得到 w.grad。默认情况下，需要梯度的叶子张量会保留梯度，中间结果一般不会自动保留。</p>
 <p class="recap"><strong>用英语复述</strong>　The gradient tells us how a small change in a weight affects the loss.<br />
 梯度说明权重发生微小变化时，损失会怎样变化。</p>
 
-<footer><a href="#p33">← 上一页</a><span>34　/　44</span><a href="#p35">下一页 →</a></footer>
+
 </article><article id="p35" data-title="反向传播为什么要保留中间结果？">
 <div class="folio"><span>CS336　/　02　·　梯度与优化器</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>35</span>反向传播为什么要保留中间结果？</h1><p class="meta"><strong>Saved activations</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3608s">▶ 60:08–62:08</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=414">原讲义 L379、395</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 准备两层网络的输入和权重</span><small>L371–382</small></summary><pre><code class="language-python">def gradients_flops():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab35">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0235" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 准备两层网络的输入和权重</span><small>L371–382</small></summary><pre><code class="language-python">def gradients_flops():
     text(&quot;Let us count the FLOPs for computing gradients.&quot;)
 
     image(&quot;images/deep-network.png&quot;, width=700)
@@ -1507,7 +1817,15 @@ print(w.grad)  # tensor([1., 2., 3.])
     h1.retain_grad()  # For debugging
     h2.retain_grad()  # For debugging
     loss.backward()
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab35" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 35 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000"># 标量例子，用链式法则从后往前计算
+x, w1, w2 = 2, 3, 4
+h1 = x * w1
+h2 = h1 * w2
+print(&quot;损失&quot;, h2**2, &quot;对 h1 的梯度&quot;, 2*h2*w2)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3608s">▶ 60:08</a></div><blockquote lang="en"><p>So now the question is, how much compute does gradients take? OK. So let's count FLOPs for computing gradients. So let's take a simplified model where you have an x, which is BID and times w1 matrix.</p></blockquote><p class="zh">现在的问题是，算梯度需要多少计算量？来数一数需要的 FLOPs。考虑一个简化模型，先拿一个 B×D 的 x 去乘矩阵 w1。</p></section>
@@ -1521,12 +1839,13 @@ print(w.grad)  # tensor([1., 2., 3.])
 <p class="recap"><strong>用英语复述</strong>　The backward pass needs information from the forward pass.<br />
 反向传播需要用到前向传播留下的信息。</p>
 
-<footer><a href="#p34">← 上一页</a><span>35　/　44</span><a href="#p36">下一页 →</a></footer>
+
 </article><article id="p36" data-title="用形状推导两个梯度公式">
 <div class="folio"><span>CS336　/　02　·　梯度与优化器</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>36</span>用形状推导两个梯度公式</h1><p class="meta"><strong>Matrix gradients</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3728s">▶ 62:08–65:05</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=429">原讲义 L402、403、404</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 建立两层网络，取得自动求导结果</span><small>L371–392</small></summary><pre><code class="language-python">def gradients_flops():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab36">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0236" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 建立两层网络，取得自动求导结果</span><small>L371–392</small></summary><pre><code class="language-python">def gradients_flops():
     text(&quot;Let us count the FLOPs for computing gradients.&quot;)
 
     image(&quot;images/deep-network.png&quot;, width=700)
@@ -1566,7 +1885,14 @@ print(w.grad)  # tensor([1., 2., 3.])
     assert torch.allclose(w2.grad, w2_grad)
 
     num_backward_flops = (2 * B * D * D) + (2 * B * D * D)  # @inspect num_backward_flops
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab36" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 36 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">B, D, K = 4, 8, 3
+print(&quot;dX = dY @ W.T，形状&quot;, (B, D))
+print(&quot;dW = X.T @ dY，形状&quot;, (D, K))
+print(&quot;两次矩阵乘法约需&quot;, 4 * B * D * K, &quot;FLOPs&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3728s">▶ 62:08</a></div><blockquote lang="en"><p>So in the backward pass, what does this look like? So in the backward pass, if you remember your chain rule and your backprop algorithm, you have to compute two things. You have to compute the backward message, the gradient of the loss with respect to your input.</p></blockquote><p class="zh">那反向传播是什么样？如果还记得链式法则和反向传播算法，你要算两个东西。一个是往前一层传回去的信息，也就是损失对这一层输入的梯度。</p></section>
@@ -1586,17 +1912,18 @@ g = torch.randn(4, 3)
 (x @ w).backward(g)
 assert torch.allclose(x.grad, g @ w.T)
 assert torch.allclose(w.grad, x.T @ g)
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0236" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　X 是 B×D，W 是 D×K，G 是 B×K。梯度一定和被求导的对象同形。先检查形状，再依据链式法则确认数值。</p>
 <p class="recap"><strong>用英语复述</strong>　A gradient has the same shape as the quantity it belongs to.<br />
 梯度和被求导的张量形状一致。</p>
 
-<footer><a href="#p35">← 上一页</a><span>36　/　44</span><a href="#p37">下一页 →</a></footer>
+
 </article><article id="p37" data-title="终于能解释训练公式 6NT">
 <div class="folio"><span>CS336　/　02　·　梯度与优化器</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>37</span>终于能解释训练公式 6NT</h1><p class="meta"><strong>Training FLOPs</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3905s">▶ 65:05–66:52</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=441">原讲义 L420、421、422</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 从两层网络得到前向与反向结果</span><small>L371–392</small></summary><pre><code class="language-python">def gradients_flops():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab37">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0237" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 从两层网络得到前向与反向结果</span><small>L371–392</small></summary><pre><code class="language-python">def gradients_flops():
     text(&quot;Let us count the FLOPs for computing gradients.&quot;)
 
     image(&quot;images/deep-network.png&quot;, width=700)
@@ -1649,7 +1976,14 @@ assert torch.allclose(w.grad, x.T @ g)
 
     text(&quot;This is for multilayer perceptrons (MLPs)&quot;)
     text(&quot;...but it turns out to be a good approximation for Transformers for short context lengths as well.&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab37" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 37 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">N, T = 7e9, 1e12
+forward = 2 * N * T
+backward = 2 * forward
+print(&quot;前向&quot;, forward, &quot;反向&quot;, backward, &quot;合计&quot;, forward + backward)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3905s">▶ 65:05</a></div><blockquote lang="en"><p>OK. So notice that the backward pass is exactly twice as expensive as the forward pass. And this is because you have to take-- compute two gradients, one with respect to the parameters for each parameter, and then one with respect to the input, the other thing that's not the parameter.</p></blockquote><p class="zh">好，注意看，反向传播的计算成本正好是前向的两倍。因为要算两个梯度，一份是对每个参数的梯度，另一份是对输入的梯度，也就是乘法里除了参数之外的那个量。</p></section>
@@ -1662,12 +1996,13 @@ assert torch.allclose(w.grad, x.T @ g)
 <p class="recap"><strong>用英语复述</strong>　Two backward matrix products usually accompany one forward product.<br />
 一次前向矩阵乘法通常对应两次反向矩阵乘法。</p>
 
-<footer><a href="#p36">← 上一页</a><span>37　/　44</span><a href="#p38">下一页 →</a></footer>
+
 </article><article id="p38" data-title="优化器为什么也要占显存？">
 <div class="folio"><span>CS336　/　02　·　梯度与优化器</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>38</span>优化器为什么也要占显存？</h1><p class="meta"><strong>Optimizer state</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4012s">▶ 66:52–69:06</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=458">原讲义 L624、657</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 构建网络与 AdaGrad 优化器</span><small>L613–628</small></summary><pre><code class="language-python">def optimizer():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab38">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0238" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 构建网络与 AdaGrad 优化器</span><small>L613–628</small></summary><pre><code class="language-python">def optimizer():
     text(&quot;Recall our deep network.&quot;)
     B = 2  # Batch size
     D = 4  # Dimensionality of input, activations, and output
@@ -1717,7 +2052,16 @@ assert torch.allclose(w.grad, x.T @ g)
 
                 # Update parameters
                 p.data -= lr * grad / torch.sqrt(g2 + 1e-5)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab38" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 38 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">from math import sqrt
+w, g2, lr = 1.0, 0.0, 0.1
+for grad in [2, 2, 2]:
+    g2 += grad**2
+    w -= lr * grad / sqrt(g2 + 1e-5)
+    print(&quot;累积平方&quot;, g2, &quot;新权重&quot;, round(w, 5))</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4012s">▶ 66:52</a></div><blockquote lang="en"><p>Now we have to-- the other piece when you do training is we have to do optimization. So here's our deep network. Just so that I'm not just giving you what's in assignment 1, I'm going to use the AdaGrad optimizer, which this from-- this is from 2011. This is predates Adam. It's where you can think about it as somewhere in between SGD and Adam.</p></blockquote><p class="zh">训练还要做另一件事，就是优化。这里是我们的深层网络。为了不直接把第一次作业的内容都讲给你们，我用 AdaGrad 来举例。它是 2011 年的，比 Adam 还早。可以把它看成介于 SGD 和 Adam 之间的东西。</p></section>
@@ -1731,12 +2075,13 @@ assert torch.allclose(w.grad, x.T @ g)
 <p class="recap"><strong>用英语复述</strong>　Adam tracks a moving average of gradients and of squared gradients.<br />
 Adam 分别跟踪梯度和梯度平方的移动平均值。</p>
 
-<footer><a href="#p37">← 上一页</a><span>38　/　44</span><a href="#p39">下一页 →</a></footer>
+
 </article><article id="p39" data-title="怎样列一张不会重复计费的显存表？">
 <div class="folio"><span>CS336　/　02　·　梯度与优化器</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>39</span>怎样列一张不会重复计费的显存表？</h1><p class="meta"><strong>Memory breakdown</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4146s">▶ 69:06–72:04</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=506">原讲义 L658</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 确认批次大小、层数和模型宽度</span><small>L613–628</small></summary><pre><code class="language-python">def optimizer():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab39">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0239" rel="noopener" target="_blank" title="打开本节课堂计算版">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 确认批次大小、层数和模型宽度</span><small>L613–628</small></summary><pre><code class="language-python">def optimizer():
     text(&quot;Recall our deep network.&quot;)
     B = 2  # Batch size
     D = 4  # Dimensionality of input, activations, and output
@@ -1781,7 +2126,44 @@ Adam 分别跟踪梯度和梯度平方的移动平均值。</p>
 
     text(&quot;Blog post describing memory usage for Transformer training &quot;), article_link(&quot;https://erees.dev/transformer-memory/&quot;)
     text(&quot;Blog post descibing FLOPs for a Transformer: &quot;), article_link(&quot;https://www.adamcasson.com/posts/transformer-flops&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab39" hidden>
+<div class="controls"><select aria-label="选择运行内容"><option>跟练示例</option><option data-code="# 沿用讲课时的内存计数口径，实际字节数请对照笔记中的校注。
+
+# 课堂 L615–617
+B = 2  # Batch size
+D = 4  # Dimensionality of input, activations, and output
+L = 3  # Number of layers
+
+# 课堂 L644–665
+
+# Parameters
+parameter_memory = 2 * (D * D * L)  # (2 bytes for bf16) @inspect parameter_memory
+print(&quot;parameter_memory =&quot;, parameter_memory)
+
+# Activations
+activation_memory = 2 * B * D * L  # (2 bytes for bf16) @inspect activation_memory
+print(&quot;activation_memory =&quot;, activation_memory)
+
+# Gradients
+gradient_memory = 2 * parameter_memory  # (2 bytes for bf16) @inspect gradient_memory
+print(&quot;gradient_memory =&quot;, gradient_memory)
+
+# Optimizer states
+optimizer_state_memory = 4 * parameter_memory  # (4 bytes for fp32) @inspect optimizer_state_memory
+print(&quot;optimizer_state_memory =&quot;, optimizer_state_memory)
+
+# Putting it all together
+total_memory = parameter_memory + activation_memory + gradient_memory + optimizer_state_memory  # @inspect total_memory
+print(&quot;total_memory =&quot;, total_memory)
+
+num_parameters = D * D * L
+flops = 6 * B * num_parameters  # @inspect flops
+print(&quot;flops =&quot;, flops)">课堂计算版</option></select><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 39 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">B, D, L = 4, 8, 3
+N = D * D * L
+print((2+2+4+4)*N + 2*B*D*L)  # 2496 字节</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4146s">▶ 69:06</a></div><blockquote lang="en"><p>So I'm actually going to maybe skip the training loop. Actually, wait. Hold on. I think I actually skipped something I didn't mean to. OK. So that was the optimizer state, and now let's look at how much memory the optimizer is using. Or in general what is the memory usage?</p></blockquote><p class="zh">我想也许可以跳过训练循环。等等，先停一下。好像不小心跳过了一段不该跳的内容。好，刚才讲的是优化器状态，现在看看优化器用了多少内存。或者更一般地说，整个训练占多少内存？</p></section>
@@ -1798,17 +2180,18 @@ Adam 分别跟踪梯度和梯度平方的移动平均值。</p>
 <pre><code class="language-python">B, D, L = 4, 8, 3
 N = D * D * L
 print((2+2+4+4)*N + 2*B*D*L)  # 2496 字节
-</code></pre>
+</code></pre><div class="practice"><button class="try" data-practice="lab39">编辑并运行 ↑</button></div>
 <p><strong>留意</strong>　讲义代码中 parameter_memory 已经是字节数，后面又乘了系数，与文字的每参数口径有出入。这里统一从参数个数 N 起算。若实际梯度是 FP32，要把梯度一项改为 4N。</p>
 <p class="recap"><strong>用英语复述</strong>　Use the parameter count as the starting point for every term.<br />
 对每一类与参数有关的存储，都从参数个数重新算起。</p>
 
-<footer><a href="#p38">← 上一页</a><span>39　/　44</span><a href="#p40">下一页 →</a></footer>
+
 </article><article id="p40" data-title="串起来看一次完整的参数更新">
 <div class="folio"><span>CS336　/　02　·　训练与显存优化</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>40</span>串起来看一次完整的参数更新</h1><p class="meta"><strong>Training loop</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4324s">▶ 72:04–72:30</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=548">原讲义 L723、727、730、731</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 构造样本生成器、模型与优化器</span><small>L699–714</small></summary><pre><code class="language-python">def train_loop():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab40">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0240" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 构造样本生成器、模型与优化器</span><small>L699–714</small></summary><pre><code class="language-python">def train_loop():
     # True linear function with weights (0, 1, 2, ..., D-1)
     D = 16  # Dimensionality
     true_w = torch.arange(D, dtype=torch.float32, device=cuda_if_available())
@@ -1840,7 +2223,15 @@ print((2+2+4+4)*N + 2*B*D*L)  # 2496 字节
         # Update parameters
         optimizer.step()
         optimizer.zero_grad(set_to_none=True)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab40" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 40 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">w, x, y, lr = 0.0, 2.0, 6.0, 0.1
+for step in range(5):
+    error = w*x - y
+    print(step, &quot;权重&quot;, round(w, 4), &quot;损失&quot;, round(error**2, 4))
+    w -= lr * 2 * error * x</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4324s">▶ 72:04</a></div><blockquote lang="en"><p>I'm going to skip the training loop. This is just a general review. Two things I want to quickly touch on before we conclude. One is that as we see, memory does have an important effect both on the ability to store large models, but also sometimes on your speed. And so in general, you want to reduce your memory usage. So there's two things that people typically do.</p></blockquote><p class="zh">我会跳过训练循环，这只是一般性的复习。结束前想快速提两件事。刚才我们看到，内存既影响能否存下大模型，有时也影响速度。所以通常希望减少内存用量。大家常用两种办法。</p></section>
@@ -1854,17 +2245,18 @@ opt.zero_grad(set_to_none=True)
 loss = (model(x) - y).square().mean()
 loss.backward()
 opt.step()
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0240" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　课堂中 model(x).mean() 会对整个批次取平均，和向量标签相减时会发生广播。跟练示例让预测与标签形状一致。</p>
 <p class="recap"><strong>用英语复述</strong>　The optimizer applies the update after gradients have been computed.<br />
 梯度算完后，优化器才执行参数更新。</p>
 
-<footer><a href="#p39">← 上一页</a><span>40　/　44</span><a href="#p41">下一页 →</a></footer>
+
 </article><article id="p41" data-title="显存一次只放得下 256 条，怎么训练 1,024 条？">
 <div class="folio"><span>CS336　/　02　·　训练与显存优化</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>41</span>显存一次只放得下 256 条，怎么训练 1,024 条？</h1><p class="meta"><strong>Gradient accumulation</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4350s">▶ 72:30–73:19</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=952">原讲义 L742、743、744</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 估算整批的激活大小</span><small>L734–740</small></summary><pre><code class="language-python">def gradient_accumulation():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab41">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0241" rel="noopener" target="_blank" title="打开本节课堂计算版">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 估算整批的激活大小</span><small>L734–740</small></summary><pre><code class="language-python">def gradient_accumulation():
     text(&quot;Large batch sizes: improve training stability&quot;)
     text(&quot;However, activation memory scales with batch size, so might run out.&quot;)
     B = 1024
@@ -1877,7 +2269,24 @@ opt.step()
     text(&quot;- Every batch_size / micro_batch_size steps, update the parameters and zero out the gradients&quot;)
     micro_batch_size = 256
     activation_memory = micro_batch_size * L * D  # @inspect activation_memory
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab41" hidden>
+<div class="controls"><select aria-label="选择运行内容"><option>配套练习</option><option data-code="# 课堂 L737–746
+B = 1024
+L = 16
+D = 1024
+activation_memory = B * L * D  # @inspect activation_memory
+print(&quot;activation_memory =&quot;, activation_memory)
+micro_batch_size = 256
+activation_memory = micro_batch_size * L * D  # @inspect activation_memory
+print(&quot;activation_memory =&quot;, activation_memory)">课堂计算版</option></select><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 41 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000"># 四个等大的微批次，累积其平均梯度
+grads = [1.0, 2.0, 4.0, 5.0]
+acc = 0
+for g in grads:
+    acc += g / len(grads)
+    print(&quot;当前累积梯度&quot;, acc)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4350s">▶ 72:30</a></div><blockquote lang="en"><p>One is gradient accumulation. So in general, you want to use batch sizes that are large enough to improve stability up to a critical batch size, which Tatsu will talk about later. And as we saw that activation memory scales with batch size. So you might want to run out of memory at some point if you have two large batch sizes.</p></blockquote><p class="zh">一种是梯度累积。通常，希望批次够大，可以提高稳定性，直到达到某个临界批大小。Tatsu 后面会讲这个。刚才也看到了，激活占用随批大小一起增长。如果批次太大，到某个点就会用光内存。</p></section>
@@ -1893,17 +2302,18 @@ for a, b in zip(x.chunk(4), y.chunk(4)):
     loss = (model(a) - b).square().mean()
     (loss / 4).backward()
 opt.step()
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0241" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　当四组等大且每组损失都已取均值，每次反向前把损失除以 4。若每组有效 token 数不同，应按有效数量加权。批归一化等跨样本操作也会影响等价性。</p>
 <p class="recap"><strong>用英语复述</strong>　Four smaller backward passes can feed a single optimizer step.<br />
 四次小批次反向传播可以合并为一次优化器更新。</p>
 
-<footer><a href="#p40">← 上一页</a><span>41　/　44</span><a href="#p42">下一页 →</a></footer>
+
 </article><article id="p42" data-title="激活检查点到底省了什么？">
 <div class="folio"><span>CS336　/　02　·　训练与显存优化</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>42</span>激活检查点到底省了什么？</h1><p class="meta"><strong>Activation checkpointing</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4399s">▶ 73:19–75:33</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=974">原讲义 L769、770、771</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 记录普通网络的峰值显存</span><small>L749–763</small></summary><pre><code class="language-python">def activation_checkpointing():
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab42">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=lesson0242" rel="noopener" target="_blank" title="打开本节课堂计算版">PyTorch · Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 记录普通网络的峰值显存</span><small>L749–763</small></summary><pre><code class="language-python">def activation_checkpointing():
     text(&quot;For training, we need to store the activations of all layers&quot;)
     text(&quot;For inference, we don't compute gradients, so we only need to store the current layer's activations.&quot;)
 
@@ -1953,7 +2363,14 @@ opt.step()
     torch.cuda.reset_peak_memory_stats()
     func()
     return torch.cuda.max_memory_allocated()
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab42" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 42 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">B, L, D = 64, 16, 1024
+for interval in (1, 2, 4):
+    saved = (L + interval - 1) // interval
+    print(&quot;每&quot;, interval, &quot;层保存一次，边界激活约&quot;, B * D * 2 * saved / 2**20, &quot;MiB&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。张量示例请打开 Colab。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4399s">▶ 73:19</a></div><blockquote lang="en"><p>So the other thing I'll quickly mention is activation checkpointing. So in training, we need to store in general the activations of all the layers. This is done by default. Actually, interestingly, for inference we don't need to compute the gradient, so we only need to store the current layer's activations. But for training, the memory usage is B times D times 2 times L.</p></blockquote><p class="zh">另一件我快速提一下的是激活检查点。训练时，通常得保存所有层的激活值，默认就是这样做的。有意思的是，推理不用计算梯度，所以只需要当前层的激活值。训练时，这一项的内存占用是 B×D×2×L。</p></section>
@@ -1970,17 +2387,18 @@ block = torch.nn.Sequential(torch.nn.Linear(8, 8),
 x = torch.randn(4, 8, requires_grad=True)
 y = checkpoint(block, x, use_reentrant=False)
 y.sum().backward()
-</code></pre>
+</code></pre><div class="practice"><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0242" rel="noopener" target="_blank">PyTorch · Colab ↗</a></div>
 <p><strong>留意</strong>　第 777 行已把 model 换成检查点模型。若输出不是标量，运行第 763、778 行时应改为 model(x).sum().backward()。</p>
 <p class="recap"><strong>用英语复述</strong>　Recompute selected intermediate results when they are needed.<br />
 需要用到某些中间结果时，再重新计算它们。</p>
 
-<footer><a href="#p41">← 上一页</a><span>42　/　44</span><a href="#p43">下一页 →</a></footer>
+
 </article><article id="p43" data-title="检查点隔几层存一次？">
 <div class="folio"><span>CS336　/　02　·　训练与显存优化</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>43</span>检查点隔几层存一次？</h1><p class="meta"><strong>Checkpoint spacing</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4533s">▶ 75:33–76:16</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=980">原讲义 L786、787</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 比较三种激活保留方式</span><small>L780–784</small></summary><pre><code class="language-python">    text(&quot;Can we reduce this even more, especially for deep networks (large L)?&quot;)
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab43">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0243" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 比较三种激活保留方式</span><small>L780–784</small></summary><pre><code class="language-python">    text(&quot;Can we reduce this even more, especially for deep networks (large L)?&quot;)
 
     # Store all layers:   | h1 h2 h3 h4 h5 h6 h7 h8 h9 |
     # Store no layers:    |                            |
@@ -1989,7 +2407,13 @@ y.sum().backward()
     text(&quot;- If store each layer's activations, then activation memory is O(L) and no recomputation.&quot;)
     text(&quot;- If store no activations, then activation memory is O(1) and compute is O(L^2) (recompute from the start for each layer).&quot;)
     text(&quot;- If store every sqrt(L) layers, then activation memory is O(sqrt(L)) and O(sqrt(L)) recomputation, balanced.&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab43" hidden>
+<div class="controls"><b>Python · 跟练示例</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 43 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">from math import ceil
+for k in (2, 5, 10, 20, 50):
+    print(k, ceil(100/k) + k)  # 边界数 + 段长</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4533s">▶ 75:33</a></div><blockquote lang="en"><p>You can go further than this. You can say, well, I can store all the layers, but in the extreme case, I can just store no layers. And so that will be maximally memory efficient. The only thing is that the compute is going to be L squared. Because for every one of these layers, you have to start from the beginning.</p></blockquote><p class="zh">还能继续往下想。可以存所有层，在另一个极端也可以一层都不存。这样内存用得最省，代价是计算量会变成 L 的平方。因为对每一层，都得从最开始算起。</p></section>
@@ -2001,17 +2425,18 @@ y.sum().backward()
 <pre><code class="language-python">from math import ceil
 for k in (2, 5, 10, 20, 50):
     print(k, ceil(100/k) + k)  # 边界数 + 段长
-</code></pre>
+</code></pre><div class="practice"><button class="try" data-practice="lab43">编辑并运行 ↑</button></div>
 <p><strong>留意</strong>　当 k 接近 √L 时，两项大致相等。这里的 √L 描述存储规模和单段长度。若各段各重算一次，所有段合计的额外前向工作仍约随 L 线性增长。</p>
 <p class="recap"><strong>用英语复述</strong>　Shorter segments require more saved boundaries.<br />
 分段越短，需要保存的边界就越多。</p>
 
-<footer><a href="#p42">← 上一页</a><span>43　/　44</span><a href="#p44">下一页 →</a></footer>
+
 </article><article id="p44" data-title="遇到新模型，先问哪四个问题？">
 <div class="folio"><span>CS336　/　02　·　训练与显存优化</span><span>STANFORD　/　SPRING 2026</span></div>
 <h1><span>44</span>遇到新模型，先问哪四个问题？</h1><p class="meta"><strong>Review</strong><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4576s">▶ 76:16–77:25</a><a rel="noopener" target="_blank" href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=986">原讲义 L63、66、68</a></p>
 <div class="heading"><h2>课堂代码</h2><button class="skip" data-jump=".spoken">逐字稿 ↓</button><button class="skip" data-jump=".extra">中文补充 ↓</button></div>
-<details class="step" open><summary><span>01 · 沿主函数回顾所有训练环节</span><small>L40–60</small></summary><pre><code class="language-python">    # Memory accounting
+<div class="modes"><button class="original" aria-pressed="true">课堂原码</button><button class="experiment" aria-pressed="false" aria-controls="lab44">▷ 动手运行</button><a class="colab" href="https://colab.research.google.com/github/zhifeng110/zhifeng110.github.io/blob/main/docs/cs336/02/lab.ipynb#scrollTo=practice0244" rel="noopener" target="_blank">Colab ↗</a></div>
+<div class="source"><details class="step" open><summary><span>01 · 沿主函数回顾所有训练环节</span><small>L40–60</small></summary><pre><code class="language-python">    # Memory accounting
     tensors_basics()
     tensors_memory()
     tensors_on_gpus()
@@ -2039,7 +2464,15 @@ for k in (2, 5, 10, 20, 50):
     text(&quot;- Arithmetic intensity / roofline analysis: compute-bound or memory-bound?&quot;)
     text(&quot;- Matrix multiplications are compute-bound, elementwise operations are memory-bound&quot;)
     text(&quot;- Gradient accumulation, activation checkpointing: reduce memory to use bigger batch sizes&quot;)
-</code></pre></details>
+</code></pre></details></div><div class="lab" id="lab44" hidden>
+<div class="controls"><b>Python · 配套练习</b><button class="reset">重置</button><button class="run">▶ 运行</button></div>
+<div class="editor"><pre aria-hidden="true"></pre><textarea aria-label="编辑第 44 节的 Python 练习" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="12000">N, T, cards, mfu = 7e9, 1e12, 8, 0.5
+print(&quot;训练状态&quot;, 12*N/1e9, &quot;GB，不含激活&quot;)
+print(&quot;计算量&quot;, 6*N*T, &quot;FLOPs&quot;)
+print(&quot;有效吞吐&quot;, cards * mfu * 989.5, &quot;TFLOP/s&quot;)
+print(&quot;预计训练&quot;, round(6*N*T / (cards*mfu*989.5e12) / 86400, 2), &quot;天&quot;)</textarea></div>
+<output role="status" hidden></output>
+<div class="hint">在本机浏览器运行，首次需联网加载 Python。可改代码后按 Ctrl / ⌘ + Enter。</div></div>
 <h2 class="spoken">课堂逐字稿 <span>英文字幕与中文翻译</span></h2>
 
 <section class="pair"><div class="stamp"><a rel="noopener" target="_blank" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4576s">▶ 76:16</a></div><blockquote lang="en"><p>So to summarize this lecture, everything is operating on tensors-- parameters, gradients, activations, optimization states, data. We introduced this einops, which hopefully you guys can embrace as a way to think about tensor operations. 6 times number of data points times number of parameters is a formula which now we have demystified as the number of FLOPs per-- for training step.</p></blockquote><p class="zh">总结一下这节课。一切都在对张量做运算，参数、梯度、激活值、优化器状态、数据都是张量。我们介绍了 einops，希望大家能接受这种思考张量运算的方式。6 乘数据点数量乘参数量这个公式，现在已经弄明白了，它表示一次训练步骤的浮点运算次数。</p></section>
@@ -2051,7 +2484,7 @@ for k in (2, 5, 10, 20, 50):
 <p class="recap"><strong>用英语复述</strong>　Check shapes, storage, data movement and computation together.<br />
 把形状、存储、数据搬运和计算放在一起分析。</p>
 
-<footer><a href="#p43">← 上一页</a><span>44　/　44</span><a href="#p01">回到第一页 ↑</a></footer>
+
 </article>
 <details class="resources"><summary>跟练准备与符号说明</summary><p>课堂代码中的 text、image 和 link 用来展示讲义，@inspect 标出课堂观察点。完整运行需要课程仓库中的依赖。跟练示例使用 Python 3。张量示例需要 PyTorch 2.x 与 einops 0.6 或更高版本。请先运行以下导入。第 10、23 页的 GPU 示例在没有 CUDA 时会跳过。</p>
 <pre><code class="language-python">import torch
@@ -2067,14 +2500,14 @@ from einops import einsum, reduce, rearrange
 <li><a rel="noopener" target="_blank" href="https://arxiv.org/abs/1710.03740">混合精度训练论文</a> · <a rel="noopener" target="_blank" href="https://arxiv.org/abs/2209.05433">FP8 格式论文</a> · <a rel="noopener" target="_blank" href="https://arxiv.org/abs/1604.06174">减少训练显存的重算方法</a></li>
 </ul>
 </details>
-</main></div>
+<footer><span>第 2 讲 · 完</span><a href="#p01">回到开头 ↑</a></footer></main></div>
 <dialog id="figure"><button id="dismiss">关闭 ×</button><img alt=""></dialog>
 <script>
 const $=id=>document.getElementById(id);
 const pages=[...document.querySelectorAll('article')], links=[...document.querySelectorAll('nav a')];
 const mobile=matchMedia('(max-width:960px)');
 const index=pages.map(p=>p.textContent.toLowerCase());
-let pos=0;
+let pos=-1;
 function reveal(){
   const box=document.querySelector('nav'),link=links[pos];
   if(!link.offsetHeight)return;
@@ -2088,21 +2521,50 @@ function drawer(open){
   document.querySelector('header').inert=open;
   if(open){$('close').focus();reveal()}else if(mobile.matches)$('open').focus({preventScroll:true});
 }
-function go(){
-  const match=/^#p(\d{1,2})$/.exec(location.hash);
-  const page=match?Number(match[1]):1;
-  pos=page>=1&&page<=pages.length?page-1:0;
-  pages.forEach((p,i)=>{p.hidden=i!==pos;links[i].toggleAttribute('aria-current',i===pos)});
+function mark(i){
+  if(pos===i)return;
+  if(links[pos])links[pos].removeAttribute('aria-current');
+  pos=i;
   links[pos].setAttribute('aria-current','page');
   document.title=pages[pos].dataset.title+' · CS336 第 2 讲';
   $('current').textContent=String(pos+1).padStart(2,'0');
-  for(const [id,i] of [['prev',pos-1],['next',pos+1]]){
-    $(id).setAttribute('aria-disabled',!links[i]);
-    if(links[i])$(id).setAttribute('href',links[i].hash);else $(id).removeAttribute('href');
+  for(const [id,j] of [['prev',pos-1],['next',pos+1]]){
+    $(id).setAttribute('aria-disabled',!links[j]);
+    if(links[j])$(id).setAttribute('href',links[j].hash);else $(id).removeAttribute('href');
   }
-  if(document.body.classList.contains('drawer'))drawer(false);
-  reveal();window.scrollTo(0,0);
+  reveal();
 }
+function go(){
+  const match=/^#p(\d{1,2})$/.exec(location.hash);
+  const page=match?Number(match[1]):1;
+  if(document.body.classList.contains('drawer'))drawer(false);
+  mark(page>=1&&page<=pages.length?page-1:0);
+  if(match)pages[pos].scrollIntoView({block:'start'});
+  schedule();
+}
+let queued=false;
+function schedule(){
+  if(queued)return;
+  queued=true;
+  requestAnimationFrame(()=>{
+    queued=false;
+    const line=document.querySelector('header').offsetHeight+Math.min(140,innerHeight*.16);
+    let lo=0,hi=pages.length;
+    while(lo+1<hi){
+      const mid=(lo+hi)>>1;
+      if(pages[mid].getBoundingClientRect().top<=line)lo=mid;else hi=mid;
+    }
+    if(lo!==pos){
+      mark(lo);
+      try{history.replaceState(null,'',links[pos].hash)}catch{}
+    }
+    const height=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    $('progress').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/height))+')';
+  });
+}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
 $('search').oninput=()=>{
  const term=$('search').value.toLowerCase().trim();
  links.forEach((a,i)=>a.hidden=!index[i].includes(term));
@@ -2117,7 +2579,7 @@ document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#p"]');
  if(link&&link.hash===location.hash){e.preventDefault();go()}
  const skip=e.target.closest('[data-jump]');
- if(skip)pages[pos].querySelector(skip.dataset.jump).scrollIntoView();
+ if(skip)skip.closest("article").querySelector(skip.dataset.jump).scrollIntoView();
  const zoom=e.target.closest('.zoom');
  if(zoom){const img=$('figure').querySelector('img');img.src=zoom.firstChild.src;img.alt=zoom.firstChild.alt;$('figure').showModal()}
 });
@@ -2126,13 +2588,171 @@ $('figure').onclick=e=>{if(e.target===$('figure'))$('figure').close()};
 document.addEventListener('keydown',e=>{
  if($('figure').open)return;
  if(document.body.classList.contains('drawer')){if(e.key==='Escape')drawer(false);return}
- if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target.matches('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
    const target=links[pos+(e.key==='ArrowLeft'?-1:1)];
    if(target){e.preventDefault();location.hash=target.hash}
  }
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-window.addEventListener('hashchange',go);go();
+window.addEventListener('hashchange',go);
+/* PrismJS 1.30.0
+MIT LICENSE
+
+Copyright (c) 2012 Lea Verou
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ */
+window.Prism={manual:true};
+var _self="undefined"!=typeof window?window:"undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?self:{},Prism=function(e){var n=/(?:^|\s)lang(?:uage)?-([\w-]+)(?=\s|$)/i,t=0,r={},a={manual:e.Prism&&e.Prism.manual,disableWorkerMessageHandler:e.Prism&&e.Prism.disableWorkerMessageHandler,util:{encode:function e(n){return n instanceof i?new i(n.type,e(n.content),n.alias):Array.isArray(n)?n.map(e):n.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\u00a0/g," ")},type:function(e){return Object.prototype.toString.call(e).slice(8,-1)},objId:function(e){return e.__id||Object.defineProperty(e,"__id",{value:++t}),e.__id},clone:function e(n,t){var r,i;switch(t=t||{},a.util.type(n)){case"Object":if(i=a.util.objId(n),t[i])return t[i];for(var l in r={},t[i]=r,n)n.hasOwnProperty(l)&&(r[l]=e(n[l],t));return r;case"Array":return i=a.util.objId(n),t[i]?t[i]:(r=[],t[i]=r,n.forEach((function(n,a){r[a]=e(n,t)})),r);default:return n}},getLanguage:function(e){for(;e;){var t=n.exec(e.className);if(t)return t[1].toLowerCase();e=e.parentElement}return"none"},setLanguage:function(e,t){e.className=e.className.replace(RegExp(n,"gi"),""),e.classList.add("language-"+t)},currentScript:function(){if("undefined"==typeof document)return null;if(document.currentScript&&"SCRIPT"===document.currentScript.tagName)return document.currentScript;try{throw new Error}catch(r){var e=(/at [^(\r\n]*\((.*):[^:]+:[^:]+\)$/i.exec(r.stack)||[])[1];if(e){var n=document.getElementsByTagName("script");for(var t in n)if(n[t].src==e)return n[t]}return null}},isActive:function(e,n,t){for(var r="no-"+n;e;){var a=e.classList;if(a.contains(n))return!0;if(a.contains(r))return!1;e=e.parentElement}return!!t}},languages:{plain:r,plaintext:r,text:r,txt:r,extend:function(e,n){var t=a.util.clone(a.languages[e]);for(var r in n)t[r]=n[r];return t},insertBefore:function(e,n,t,r){var i=(r=r||a.languages)[e],l={};for(var o in i)if(i.hasOwnProperty(o)){if(o==n)for(var s in t)t.hasOwnProperty(s)&&(l[s]=t[s]);t.hasOwnProperty(o)||(l[o]=i[o])}var u=r[e];return r[e]=l,a.languages.DFS(a.languages,(function(n,t){t===u&&n!=e&&(this[n]=l)})),l},DFS:function e(n,t,r,i){i=i||{};var l=a.util.objId;for(var o in n)if(n.hasOwnProperty(o)){t.call(n,o,n[o],r||o);var s=n[o],u=a.util.type(s);"Object"!==u||i[l(s)]?"Array"!==u||i[l(s)]||(i[l(s)]=!0,e(s,t,o,i)):(i[l(s)]=!0,e(s,t,null,i))}}},plugins:{},highlightAll:function(e,n){a.highlightAllUnder(document,e,n)},highlightAllUnder:function(e,n,t){var r={callback:t,container:e,selector:'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code'};a.hooks.run("before-highlightall",r),r.elements=Array.prototype.slice.apply(r.container.querySelectorAll(r.selector)),a.hooks.run("before-all-elements-highlight",r);for(var i,l=0;i=r.elements[l++];)a.highlightElement(i,!0===n,r.callback)},highlightElement:function(n,t,r){var i=a.util.getLanguage(n),l=a.languages[i];a.util.setLanguage(n,i);var o=n.parentElement;o&&"pre"===o.nodeName.toLowerCase()&&a.util.setLanguage(o,i);var s={element:n,language:i,grammar:l,code:n.textContent};function u(e){s.highlightedCode=e,a.hooks.run("before-insert",s),s.element.innerHTML=s.highlightedCode,a.hooks.run("after-highlight",s),a.hooks.run("complete",s),r&&r.call(s.element)}if(a.hooks.run("before-sanity-check",s),(o=s.element.parentElement)&&"pre"===o.nodeName.toLowerCase()&&!o.hasAttribute("tabindex")&&o.setAttribute("tabindex","0"),!s.code)return a.hooks.run("complete",s),void(r&&r.call(s.element));if(a.hooks.run("before-highlight",s),s.grammar)if(t&&e.Worker){var c=new Worker(a.filename);c.onmessage=function(e){u(e.data)},c.postMessage(JSON.stringify({language:s.language,code:s.code,immediateClose:!0}))}else u(a.highlight(s.code,s.grammar,s.language));else u(a.util.encode(s.code))},highlight:function(e,n,t){var r={code:e,grammar:n,language:t};if(a.hooks.run("before-tokenize",r),!r.grammar)throw new Error('The language "'+r.language+'" has no grammar.');return r.tokens=a.tokenize(r.code,r.grammar),a.hooks.run("after-tokenize",r),i.stringify(a.util.encode(r.tokens),r.language)},tokenize:function(e,n){var t=n.rest;if(t){for(var r in t)n[r]=t[r];delete n.rest}var a=new s;return u(a,a.head,e),o(e,a,n,a.head,0),function(e){for(var n=[],t=e.head.next;t!==e.tail;)n.push(t.value),t=t.next;return n}(a)},hooks:{all:{},add:function(e,n){var t=a.hooks.all;t[e]=t[e]||[],t[e].push(n)},run:function(e,n){var t=a.hooks.all[e];if(t&&t.length)for(var r,i=0;r=t[i++];)r(n)}},Token:i};function i(e,n,t,r){this.type=e,this.content=n,this.alias=t,this.length=0|(r||"").length}function l(e,n,t,r){e.lastIndex=n;var a=e.exec(t);if(a&&r&&a[1]){var i=a[1].length;a.index+=i,a[0]=a[0].slice(i)}return a}function o(e,n,t,r,s,g){for(var f in t)if(t.hasOwnProperty(f)&&t[f]){var h=t[f];h=Array.isArray(h)?h:[h];for(var d=0;d<h.length;++d){if(g&&g.cause==f+","+d)return;var v=h[d],p=v.inside,m=!!v.lookbehind,y=!!v.greedy,k=v.alias;if(y&&!v.pattern.global){var x=v.pattern.toString().match(/[imsuy]*$/)[0];v.pattern=RegExp(v.pattern.source,x+"g")}for(var b=v.pattern||v,w=r.next,A=s;w!==n.tail&&!(g&&A>=g.reach);A+=w.value.length,w=w.next){var P=w.value;if(n.length>e.length)return;if(!(P instanceof i)){var E,S=1;if(y){if(!(E=l(b,A,e,m))||E.index>=e.length)break;var L=E.index,O=E.index+E[0].length,C=A;for(C+=w.value.length;L>=C;)C+=(w=w.next).value.length;if(A=C-=w.value.length,w.value instanceof i)continue;for(var j=w;j!==n.tail&&(C<O||"string"==typeof j.value);j=j.next)S++,C+=j.value.length;S--,P=e.slice(A,C),E.index-=A}else if(!(E=l(b,0,P,m)))continue;L=E.index;var N=E[0],_=P.slice(0,L),M=P.slice(L+N.length),W=A+P.length;g&&W>g.reach&&(g.reach=W);var I=w.prev;if(_&&(I=u(n,I,_),A+=_.length),c(n,I,S),w=u(n,I,new i(f,p?a.tokenize(N,p):N,k,N)),M&&u(n,w,M),S>1){var T={cause:f+","+d,reach:W};o(e,n,t,w.prev,A,T),g&&T.reach>g.reach&&(g.reach=T.reach)}}}}}}function s(){var e={value:null,prev:null,next:null},n={value:null,prev:e,next:null};e.next=n,this.head=e,this.tail=n,this.length=0}function u(e,n,t){var r=n.next,a={value:t,prev:n,next:r};return n.next=a,r.prev=a,e.length++,a}function c(e,n,t){for(var r=n.next,a=0;a<t&&r!==e.tail;a++)r=r.next;n.next=r,r.prev=n,e.length-=a}if(e.Prism=a,i.stringify=function e(n,t){if("string"==typeof n)return n;if(Array.isArray(n)){var r="";return n.forEach((function(n){r+=e(n,t)})),r}var i={type:n.type,content:e(n.content,t),tag:"span",classes:["token",n.type],attributes:{},language:t},l=n.alias;l&&(Array.isArray(l)?Array.prototype.push.apply(i.classes,l):i.classes.push(l)),a.hooks.run("wrap",i);var o="";for(var s in i.attributes)o+=" "+s+'="'+(i.attributes[s]||"").replace(/"/g,"&quot;")+'"';return"<"+i.tag+' class="'+i.classes.join(" ")+'"'+o+">"+i.content+"</"+i.tag+">"},!e.document)return e.addEventListener?(a.disableWorkerMessageHandler||e.addEventListener("message",(function(n){var t=JSON.parse(n.data),r=t.language,i=t.code,l=t.immediateClose;e.postMessage(a.highlight(i,a.languages[r],r)),l&&e.close()}),!1),a):a;var g=a.util.currentScript();function f(){a.manual||a.highlightAll()}if(g&&(a.filename=g.src,g.hasAttribute("data-manual")&&(a.manual=!0)),!a.manual){var h=document.readyState;"loading"===h||"interactive"===h&&g&&g.defer?document.addEventListener("DOMContentLoaded",f):window.requestAnimationFrame?window.requestAnimationFrame(f):window.setTimeout(f,16)}return a}(_self);"undefined"!=typeof module&&module.exports&&(module.exports=Prism),"undefined"!=typeof global&&(global.Prism=Prism);
+Prism.languages.python={comment:{pattern:/(^|[^\\])#.*/,lookbehind:!0,greedy:!0},"string-interpolation":{pattern:/(?:f|fr|rf)(?:("""|''')[\s\S]*?\1|("|')(?:\\.|(?!\2)[^\\\r\n])*\2)/i,greedy:!0,inside:{interpolation:{pattern:/((?:^|[^{])(?:\{\{)*)\{(?!\{)(?:[^{}]|\{(?!\{)(?:[^{}]|\{(?!\{)(?:[^{}])+\})+\})+\}/,lookbehind:!0,inside:{"format-spec":{pattern:/(:)[^:(){}]+(?=\}$)/,lookbehind:!0},"conversion-option":{pattern:/![sra](?=[:}]$)/,alias:"punctuation"},rest:null}},string:/[\s\S]+/}},"triple-quoted-string":{pattern:/(?:[rub]|br|rb)?("""|''')[\s\S]*?\1/i,greedy:!0,alias:"string"},string:{pattern:/(?:[rub]|br|rb)?("|')(?:\\.|(?!\1)[^\\\r\n])*\1/i,greedy:!0},function:{pattern:/((?:^|\s)def[ \t]+)[a-zA-Z_]\w*(?=\s*\()/g,lookbehind:!0},"class-name":{pattern:/(\bclass\s+)\w+/i,lookbehind:!0},decorator:{pattern:/(^[\t ]*)@\w+(?:\.\w+)*/m,lookbehind:!0,alias:["annotation","punctuation"],inside:{punctuation:/\./}},keyword:/\b(?:_(?=\s*:)|and|as|assert|async|await|break|case|class|continue|def|del|elif|else|except|exec|finally|for|from|global|if|import|in|is|lambda|match|nonlocal|not|or|pass|print|raise|return|try|while|with|yield)\b/,builtin:/\b(?:__import__|abs|all|any|apply|ascii|basestring|bin|bool|buffer|bytearray|bytes|callable|chr|classmethod|cmp|coerce|compile|complex|delattr|dict|dir|divmod|enumerate|eval|execfile|file|filter|float|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|int|intern|isinstance|issubclass|iter|len|list|locals|long|map|max|memoryview|min|next|object|oct|open|ord|pow|property|range|raw_input|reduce|reload|repr|reversed|round|set|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|unichr|unicode|vars|xrange|zip)\b/,boolean:/\b(?:False|None|True)\b/,number:/\b0(?:b(?:_?[01])+|o(?:_?[0-7])+|x(?:_?[a-f0-9])+)\b|(?:\b\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\B\.\d+(?:_\d+)*)(?:e[+-]?\d+(?:_\d+)*)?j?(?!\w)/i,operator:/[-+%=]=?|!=|:=|\*\*?=?|\/\/?=?|<[<=>]?|>[=>]?|[&|^~]/,punctuation:/[{}[\];(),.:]/},Prism.languages.python["string-interpolation"].inside.interpolation.inside.rest=Prism.languages.python,Prism.languages.py=Prism.languages.python;
+// Highlight the original source and the editable exercises with the same grammar.
+Prism.languages.insertBefore('python','number',{'call':/\b[a-zA-Z_]\w*(?=\s*\()/});
+const paint=source=>Prism.highlight(source,Prism.languages.python,'python');
+for(const code of document.querySelectorAll('pre code.language-python'))code.innerHTML=paint(code.textContent);
+
+function showExample(section,active){
+  section.querySelector('.source').hidden=active;
+  section.querySelector('.lab').hidden=!active;
+  section.querySelector('.original').setAttribute('aria-pressed',!active);
+  section.querySelector('.experiment').setAttribute('aria-pressed',active);
+}
+function editorPaint(field){
+  field.previousElementSibling.innerHTML=paint(field.value+'\n');
+}
+for(const lab of document.querySelectorAll('.lab')){
+  const field=lab.querySelector('textarea'),section=lab.closest('article');
+  section.querySelector('.original').onclick=()=>showExample(section,false);
+  section.querySelector('.experiment').onclick=()=>showExample(section,true);
+  const jump=section.querySelector('.try');
+  if(jump)jump.onclick=()=>{showExample(section,true);section.querySelector('.modes').scrollIntoView()};
+  field.oninput=()=>{editorPaint(field);lab.querySelector('output').hidden=true};
+  editorPaint(field);
+  const choices=lab.querySelector('select');
+  if(choices){
+    const drafts=[field.defaultValue,choices.options[1].dataset.code];
+    let selected=0;
+    choices.selectedIndex=0;
+    choices.onchange=()=>{
+      if(active===lab)stopRunner('已停止');
+      drafts[selected]=field.value;
+      selected=choices.selectedIndex;
+      field.value=drafts[selected];field.oninput();
+    };
+  }
+  field.onkeydown=e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){
+      e.preventDefault(); if(active!==lab)runExample(lab);
+    }
+    if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey&&!e.isComposing){
+      const prev=field.value.slice(0,field.selectionStart).split('\n').pop();
+      const indent=prev.match(/^ */)[0]+(prev.trimEnd().endsWith(':')?'    ':'');
+      if(indent){e.preventDefault();field.setRangeText('\n'+indent,field.selectionStart,field.selectionEnd,'end');field.oninput()}
+    }
+  };
+  lab.querySelector('.run').onclick=()=>runExample(lab);
+  lab.querySelector('.reset').onclick=()=>{
+    if(active===lab)stopRunner('已停止');
+    field.value=choices?.selectedOptions[0].dataset.code||field.defaultValue;field.oninput();
+  };
+}
+
+// No Python or remote dependencies are loaded while reading.
+function pythonWorker(){
+  let py;
+  self.onmessage=async({data})=>{
+    if(!py){
+      const indexURL='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+      try{
+        importScripts(indexURL+'pyodide.js');
+        py=await loadPyodide({indexURL});
+      }catch{postMessage({type:'failed'});return}
+    }
+    postMessage({type:'ready'});
+    let out='';
+    const write=line=>{
+      if(out.length<12000)out+=(line+'\n').slice(0,12000-out.length);
+    };
+    py.setStdout({batched:write});
+    py.setStderr({batched:write});
+    const scope=py.toPy({__name__:'__main__'});
+    let error=false;
+    try{
+      const value=py.runPython(data,{globals:scope,filename:'exercise.py'});
+      if(value!==undefined){write(String(value));value?.destroy?.()}
+    }catch(e){
+      error=true;
+      const trace=String(e.message).split('File "exercise.py"');
+      write(trace.length>1?'exercise.py'+trace.slice(1).join('File "exercise.py"'):e.message);
+    }finally{scope.destroy()}
+    postMessage({type:'result',out:out.trimEnd()+(out.length>=12000?'\n… 输出过长，已截断。':''),error});
+  };
+}
+let worker,active,timer;
+function feedback(lab,msg,error=false){
+  const out=lab.querySelector('output');
+  out.hidden=false;out.classList.toggle('error',error);out.textContent=msg;
+}
+function complete(msg,error=false){
+  clearTimeout(timer);
+  active.querySelector('.run').textContent='▶ 运行';
+  active.querySelector('textarea').readOnly=false;
+  feedback(active,msg,error);
+  active=null;
+}
+function stopRunner(msg,error=false){
+  if(worker)worker.terminate();
+  worker=null;
+  if(active)complete(msg,error);
+}
+function runExample(lab){
+  if(active===lab){stopRunner('已停止');return}
+  if(active)stopRunner('已切换到其他练习。');
+  active=lab;
+  const field=lab.querySelector('textarea');
+  field.readOnly=true;
+  lab.querySelector('.run').textContent='■ 停止';
+  feedback(lab,worker?'正在运行…':'首次加载 Python 环境，约 14 MB…');
+  const failed=()=>stopRunner('Python 环境加载失败，请检查网络后重试，或打开 Colab。',true);
+  try{
+    if(!worker){
+      const blob=new Blob(['('+pythonWorker.toString()+')()'],{type:'text/javascript'});
+      const url=URL.createObjectURL(blob);
+      try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+    }
+    const instance=worker;
+    worker.onerror=()=>{if(worker===instance)failed()};
+    worker.onmessage=({data})=>{
+      if(worker!==instance||active!==lab)return;
+      if(data.type==='failed')failed();
+      if(data.type==='ready'){
+        clearTimeout(timer);
+        feedback(lab,'正在运行…');
+        timer=setTimeout(()=>stopRunner('运行超过 10 秒，已停止。请检查循环或缩小数据量。',true),10000);
+      }
+      if(data.type==='result')complete(data.out||'执行完成，无输出。可用 print() 查看变量。',data.error);
+    };
+    timer=setTimeout(failed,60000);
+    worker.postMessage(field.value);
+  }catch{failed()}
+}
+
+go();
 </script>
 </body></html>
