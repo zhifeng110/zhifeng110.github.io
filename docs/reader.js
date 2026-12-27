@@ -91,7 +91,7 @@ function theme(){const dark=root.dataset.theme==='dark';by('theme').innerHTML=ic
 by('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';store('zf-theme',root.dataset.theme);theme()};
 by('resources').onclick=()=>by('downloads').showModal();
 by('dismiss').onclick=()=>by('downloads').close();
-by('downloads').onclick=e=>{if(e.target===by('downloads')&&e.offsetX<0)by('downloads').close()};
+by('downloads').onclick=e=>{if(e.target===by('downloads')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 by('open').onclick=()=>menu(true);by('backdrop').onclick=by('closeMenu').onclick=()=>menu(false);
 by('query').oninput=catalog;
 small.addEventListener('change',()=>menu(false));
