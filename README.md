@@ -1,2 +1,13 @@
-# zhifeng110.github.io
-Zhifeng 的学习笔记 · Stanford CS336
+# Zhifeng 的学习笔记
+
+**[打开学习首页](https://zhifeng110.github.io/)**　·　[CS336 课程笔记仓库](https://github.com/zhifeng110/stanford-cs336-2026-notes)
+
+## Stanford CS336 · 从零开始训练语言模型
+
+[从第 1 讲开始](https://zhifeng110.github.io/#/cs336/01)　·　[第 2 讲 PyTorch 双语详解](https://zhifeng110.github.io/#/cs336/02/1)　·　[中文讲义合订本](docs/assets/course.pdf)
+
+电脑端从左侧目录选择课程，手机端点右上角的“选课”。每讲都可以直接分享链接，浏览器会记住上次打开的课次。
+
+## 更新站点
+
+网页从本仓库的 `main` 分支 `docs/` 发布。将笔记仓库和本站检出在同一级目录，安装 Python 的 `markdown-it-py` 后运行 `python3 build.py`，检查并提交更新后的 `docs/`。运行 `python3 -m http.server -d docs` 可在本机预览。

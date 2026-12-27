@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS336 从零开始训练语言模型 · Zhifeng 的学习笔记</title>
+<meta name="description" content="斯坦福 CS336 2026 春季课程中文笔记，按课次阅读，配有原课视频、双语讲义、计算示例和课后自测。">
+<link rel="icon" href="./assets/book.svg"><link rel="stylesheet" href="./style.css">
+<script>try{if(localStorage.getItem('zf-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="./notes.js"></script><script defer src="./reader.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.7 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-4-2 3-3a4 4 0 0 1 6 6l-3 3m-8-4-3 3a4 4 0 0 0 6 6l3-3"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="./" class="brand"><img src="./assets/book.svg" alt="" width="35" height="35">Zhifeng <span>的学习笔记</span></a>
+<nav aria-label="站点导航"><a id="home" href="./">课程首页</a><button id="resources">资料下载</button><a href="https://github.com/zhifeng110/stanford-cs336-2026-notes" target="_blank" rel="noopener" aria-label="GitHub 笔记仓库"><svg><use href="#github"/></svg><span>GitHub</span></a><button id="theme" aria-label="切换夜间模式"><svg><use href="#moon"/></svg></button><button id="open" aria-label="选课" aria-expanded="false" aria-controls="catalog"><svg><use href="#menu"/></svg>选课</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="课程简介">
+<div class="eyebrow"><b>CS336</b> STANFORD UNIVERSITY <i></i> 2026 春季</div>
+<h1>从零开始训练语言模型</h1>
+<p>Language Modeling from Scratch</p>
+<div class="cta"><a class="primary" id="resume" href="#/cs336/01">开始学习 <svg><use href="#arrow"/></svg></a><a class="official" href="https://cs336.stanford.edu/" target="_blank" rel="noopener">课程官网 <svg><use href="#ext"/></svg></a></div>
+</section>
+<div id="backdrop" hidden></div>
+<div class="reader" id="reader">
+<aside id="catalog" aria-label="选择课程笔记">
+<div class="catalog-title"><svg><use href="#book"/></svg>课程目录 <span>19 讲</span><button id="closeMenu" aria-label="关闭目录"><svg><use href="#close"/></svg></button></div>
+<label class="filter"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="搜索课次或主题" aria-label="搜索课次或主题"></label>
+<div id="list"></div>
+</aside>
+<article id="content" tabindex="-1"><noscript>请开启 JavaScript 或<a href="https://github.com/zhifeng110/stanford-cs336-2026-notes">在 GitHub 上阅读笔记</a>。</noscript></article>
+</div>
+<footer><a href="https://github.com/zhifeng110/stanford-cs336-2026-notes" rel="noopener" target="_blank">GitHub 笔记仓库 ↗</a>　·　<a href="https://cs336.stanford.edu/" rel="noopener" target="_blank">Stanford CS336 ↗</a></footer>
+</main>
+<dialog id="downloads" aria-label="资料下载"><div><h2>资料下载</h2><button id="dismiss" aria-label="关闭下载窗口"><svg><use href="#close"/></svg></button></div>
+<a href="./assets/course.pdf" download="CS336-2026-中文讲义.pdf">第 01–17 讲 · 中文讲义合订本<small>PDF</small></a>
+<a href="./assets/pytorch.pdf" download="CS336-02-PyTorch.pdf">第 02 讲 · 44 页双语详解<small>PDF</small></a>
+<a href="./assets/pytorch-study.html" download="CS336-02-Study.html">第 02 讲 · 离线跟读页<small>HTML</small></a>
+<a href="./assets/pytorch.srt" download>第 02 讲 · 英文字幕<small>SRT</small></a>
+<p>离线跟读页含课堂字幕和笔记，可配合本地视频使用。原课视频请从各讲的录像链接观看。</p>
+</dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>
